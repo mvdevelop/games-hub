@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { GiUserSecretAgent } from 'react-icons/gi';
+import { GiSpy } from 'react-icons/gi';
 import { useAuth } from '../../contexts/AuthContext';
 
 export default function Login() {
@@ -36,7 +36,7 @@ export default function Login() {
     <div className="fade-in mx-auto max-w-md">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8">
         <div className="mb-6 text-center">
-          <GiUserSecretAgent size={40} className="mx-auto mb-3 text-pink-400" />
+          <GiSpy size={40} className="mx-auto mb-3 text-pink-400" />
           <h1 className="text-2xl font-bold text-white">Entrar no Games-Hub</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Ganhe XP em quizzes e batalhas para subir no ranking.

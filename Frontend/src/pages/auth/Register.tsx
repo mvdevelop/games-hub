@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { GiUserSecretAgent } from 'react-icons/gi';
+import { GiSpy } from 'react-icons/gi';
 import { useAuth } from '../../contexts/AuthContext';
 
 export default function Register() {
@@ -48,7 +48,7 @@ export default function Register() {
     <div className="fade-in mx-auto max-w-md">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8">
         <div className="mb-6 text-center">
-          <GiUserSecretAgent size={40} className="mx-auto mb-3 text-cyan-400" />
+          <GiSpy size={40} className="mx-auto mb-3 text-cyan-400" />
           <h1 className="text-2xl font-bold text-white">Criar conta</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Junte-se à comunidade e comece a acumular XP.

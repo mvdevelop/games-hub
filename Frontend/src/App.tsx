@@ -8,6 +8,11 @@ import WalkthroughDetail from './pages/detonados/WalkthroughDetail';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import Profile from './pages/Profile';
+import QuizHome from './pages/quiz/QuizHome';
+import QuizPlay from './pages/quiz/QuizPlay';
+import BattleLobby from './pages/battles/BattleLobby';
+import BattleRoom from './pages/battles/BattleRoom';
+import Ranking from './pages/ranking/Ranking';
 
 /**
  * Home provisória: hero + módulos do site.
@@ -117,10 +122,21 @@ function App() {
             {/* Perfil (protegido) */}
             <Route path="/profile" element={<Profile />} />
 
-            {/* Demais módulos — placeholders até as Fases 3-4 */}
-            <Route path="/quiz" element={<ComingSoon title="Quiz" />} />
-            <Route path="/battles" element={<ComingSoon title="Batalhas" />} />
-            <Route path="/ranking" element={<ComingSoon title="Ranking" />} />
+            {/* Quiz */}
+            <Route path="/quiz" element={<QuizHome />} />
+            <Route path="/quiz/play" element={<QuizPlay />} />
+
+            {/* Batalhas */}
+            <Route path="/battles" element={<BattleLobby />} />
+            <Route path="/battles/room/:code" element={<BattleRoom />} />
+
+            {/* Ranking */}
+            <Route path="/ranking" element={<Ranking />} />
+
+            {/* Compatibilidade histórica */}
+            <Route path="/games" element={<ComingSoon title="Games" />} />
+            <Route path="/forum" element={<ComingSoon title="Fórum" />} />
+            <Route path="/news" element={<ComingSoon title="Notícias" />} />
 
             {/* Compatibilidade histórica + 404 */}
             <Route

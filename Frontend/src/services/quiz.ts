@@ -64,11 +64,11 @@ export const LOCAL_QUIZ: LocalQuestion[] = [
 ];
 
 export const quizApi = {
-  categories: () => http.get<unknown, { categories: string[] }>('/api/v1/quiz/categories'),
+  categories: () => http.get<{ categories: string[] }>('/api/v1/quiz/categories'),
 
   start: (input: { category: string; difficulty?: string; count?: number }) =>
     http
-      .post<unknown, { questions: QuizQuestionView[]; questionIds: string[] }>('/api/v1/quiz/start', input)
+      .post<{ questions: QuizQuestionView[]; questionIds: string[] }>('/api/v1/quiz/start', input)
       .then((r) => r.data),
 
   submit: (input: {
@@ -76,13 +76,17 @@ export const quizApi = {
     difficulty?: string;
     answers: Record<string, number>;
     questionIds: string[];
-  }) => http.post<unknown, QuizResult>('/api/v1/quiz/submit', input).then((r) => r.data),
+  }) => http.post<QuizResult>('/api/v1/quiz/submit', input).then((r) => r.data),
 
   dailyStatus: () =>
-    http.get<unknown, { available: boolean; today: string; claimedXp: number }>('/api/v1/quiz/daily/status'),
+    http
+      .get<{ available: boolean; today: string; claimedXp: number }>('/api/v1/quiz/daily/status')
+      .then((r) => r.data),
 
   claimDaily: () =>
     http
-      .post<unknown, { questionIds: string[]; questions: QuizQuestionView[]; session: string; category: string }>('/api/v1/quiz/daily/claim')
+      .post<{ questionIds: string[]; questions: QuizQuestionView[]; session: string; category: string }>(
+        '/api/v1/quiz/daily/claim',
+      )
       .then((r) => r.data),
 };

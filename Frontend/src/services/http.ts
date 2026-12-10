@@ -21,6 +21,11 @@ export function setAccessToken(token: string | null): void {
   accessToken = token;
 }
 
+/** Lê o access token atual (usado pelo handshake do Socket.io). */
+export function getAccessToken(): string | null {
+  return accessToken;
+}
+
 type MarkedRequestConfig = InternalAxiosRequestConfig & { _retried?: boolean };
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {

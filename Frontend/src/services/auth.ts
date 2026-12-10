@@ -17,15 +17,15 @@ export const authApi = {
     displayName?: string;
     email: string;
     password: string;
-  }) => http.post<unknown, AuthResponse>('/api/v1/auth/register', input).then((r) => r.data),
+  }) => http.post<AuthResponse>('/api/v1/auth/register', input).then((r) => r.data),
 
   login: (input: { email: string; password: string }) =>
-    http.post<unknown, AuthResponse>('/api/v1/auth/login', input).then((r) => r.data),
+    http.post<AuthResponse>('/api/v1/auth/login', input).then((r) => r.data),
 
   logout: (refreshToken: string) =>
     http.post('/api/v1/auth/logout', { refreshToken }).then(() => undefined),
 
-  me: () => http.get<unknown, { user: PublicUser }>('/api/v1/auth/me').then((r) => r.data.user),
+  me: () => http.get<{ user: PublicUser }>('/api/v1/auth/me').then((r) => r.data.user),
 };
 
 /**
