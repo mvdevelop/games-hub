@@ -1,215 +1,99 @@
-🎬 **Movies Library** | Senior-Grade React Portfolio
+# 🎮 Games-Hub
 
-A **security-first**, **type-safe** React SPA for browsing movies and TV shows with the TMDB API. This project demonstrates **senior-level engineering practices**: TypeScript strict typing, comprehensive testing, CI/CD pipeline with SAST/DAST, security hardening, and production-ready architecture.
+Plataforma web **multiplataforma** do mundo dos games: notícias, histórias e detonados completos (com PDF e checklist interativo de 100%), fórum, quiz, **batalhas 1v1 ao vivo** estilo "Show do Milhão" e ranking global com XP/badges — instalável como PWA.
 
----
-
-## 🏗️ Architecture & Stack
-
-| Layer              | Technology                                                                 |
-|--------------------|---------------------------------------------------------------------------|
-| **Frontend**       | React 18 + TypeScript (strict) + Vite 5                                   |
-| **Styling**        | Tailwind CSS v4 + CSS Modules                                             |
-| **Routing**        | React Router v6 (client-side, type-safe)                                  |
-| **API Client**     | Axios with interceptors, rate limiting, structured logging                 |
-| **Testing**        | Vitest + React Testing Library + 80%+ coverage                            |
-| **Linting**        | ESLint 8 (strict, TypeScript-aware) + Prettier                            |
-| **Security**       | Helmet headers, CSP, rate limiting, secret validation                     |
-| **CI/CD**          | GitHub Actions (lint → test → typecheck → build → deploy)                 |
-| **SAST**           | CodeQL + Semgrep (static analysis)                                         |
-| **Deploy**         | GitHub Pages (custom domain support)                                       |
-
-### Project Structure
+## 📁 Estrutura do projeto
 
 ```
-src/
-├── App.tsx              — Root component with routes + layout
-├── main.tsx             — React bootstrap + BrowserRouter
-├── index.css            — Tailwind directives + custom animations
-├── types/               — 🗂️ Centralized TypeScript interfaces
-│   └── index.ts         — Movie, Genre, Credits, User, etc.
-├── services/            — 📡 API client layer
-│   └── api.ts           — Axios with interceptors, rate limiting, caching
-├── components/          — 🧩 Reusable UI components
-│   ├── Navbar.tsx       — Responsive navigation with search
-│   └── MovieCard.tsx    — Movie display card
-├── pages/               — 📄 Route-level page components
-│   ├── Home.tsx         — Hero + movie listings + genres
-│   ├── Movie.tsx        — Movie details with tabs (overview/cast/details)
-│   └── Search.tsx       — Search with filters + pagination
-└── layouts/             — (Planned) Shared layout components
+.
+├── Frontend/          # React 18 + Vite 5 + TypeScript (strict) + Tailwind v4
+│   ├── public/        # Assets estáticos (games-content: detonados, PDFs, imagens)
+│   └── src/
+│       ├── pages/     # Rotas de nível (Home, detonados, quiz, batalhas...)
+│       ├── components/
+│       ├── services/  # Cliente HTTP (axios + interceptors), services por módulo
+│       ├── utils/     # Markdown (GFM + checklist persistido), gamificação
+│       └── types/     # Tipos centralizados
+├── Backend/           # Node.js + TypeScript + Express (MVC) + Socket.io + MongoDB (Mongoose)
+│   ├── src/
+│   │   ├── models/    # User, Game, News, Walkthrough, Thread, QuizQuestion, BattleRoom...
+│   │   ├── services/  # Lógica de negócio pura (pontuamento de batalhas/quiz é testável)
+│   │   ├── controllers/
+│   │   ├── routes/    # /api/v1/*
+│   │   ├── sockets/   # Namespace /ws — sala de batalha ao vivo
+│   │   └── scripts/   # seed (idempotente), import MVPDB, gerador de PDF
+│   ├── tests/         # Vitest
+│   └── docs/adr/      # Decisões de arquitetura
+└── README.md          # Este arquivo
 ```
 
----
+> A raiz é **rigorosamente** `Frontend/ + Backend/ + README.md` (com `LICENSE`, `CONTRIBUTING` e `.github/` de apoio). Não há outro diretório `main` nem branch paralela — o trabalho acontece em `main`.
 
-## 🚀 Quick Start
+## 🚀 Rodando localmente
 
+### Pré-requisitos
+- Node 20+
+- MongoDB Atlas (ou local) — crie um cluster M0 gratuito e use a URI em `Backend/.env`
+- Opcional: chave **MVPDB** para importar jogos reais (`Backend/.env`)
+
+### Backend
 ```bash
-# 1. Clone
-git clone https://github.com/MvDevelop/movies-lib.git
-cd movies-lib
-
-# 2. Install dependencies
+cd Backend
+cp .env.example .env       # preencha MONGODB_URI e os segredos JWT
 npm install
-
-# 3. Set up environment
-cp .env.example .env.local
-# Get your TMDB API key: https://www.themoviedb.org/settings/api
-# Paste it into .env.local
-
-# 4. Run development server
-npm run dev
+npm run seed               # usuários demo, jogos, notícias, detonados, banco de quiz
+npm run dev                # API em http://localhost:3000, WS em /ws
+npm test                   # testes (pontuação de batalhas/quiz, máquina de estados)
 ```
 
-→ Application available at `http://localhost:5173`
+Credenciais demo do seed: `admin@gameshub.dev` / `player_a@gameshub.dev` / `player_b@gameshub.dev` ... — senha `Demo1234!`.
 
----
+### Frontend
+```bash
+cd Frontend
+cp .env.example .env       # vazio em dev → proxy do Vite → localhost:3000
+npm install
+npm run dev                # http://localhost:5173
+```
 
-## 💻 Available Scripts
-
-| Script             | Description                                    |
-|--------------------|------------------------------------------------|
-| `npm run dev`      | Start Vite dev server with HMR                 |
-| `npm run build`    | Production build (optimized)                   |
-| `npm run lint`     | ESLint — strict rules, zero warnings           |
-| `npm run lint:fix` | Auto-fix lint issues                           |
-| `npm run typecheck`| TypeScript strict type checking                |
-| `npm run test`     | Run unit/integration tests (Vitest)            |
-| `npm run test:ui`  | Interactive test runner UI                     |
-| `npm run test:coverage` | Tests with coverage report                |
-| `npm run preview`  | Preview production build locally               |
-| `npm run security:audit` | Check dependencies for vulnerabilities   |
-
----
-
-## 🔒 Security First
-
-This project implements defense-in-depth principles and follows OWASP ASVS standards:
-
-| Category           | Implementation                                                    |
-|--------------------|-------------------------------------------------------------------|
-| **Secrets Management** | `.env` in `.gitignore`, `.env.example` template, cleanup script  |
-| **API Key Exposure**   | Client-side validation, planned backend proxy (Etapa 3)         |
-| **Rate Limiting**      | Client-side rate limiter (4 req/s) to prevent quota abuse       |
-| **Input Sanitization**   | URL encoding, whitelist validation for image sizes             |
-| **Error Handling**       | Centralized Axios interceptors, no stack traces to users        |
-| **Security Headers**     | Planned via backend/CDN (HSTS, CSP, X-Frame-Options)            |
-| **Dependency Scanning**  | npm audit integrated in CI/CD pipeline                          |
-
-> ⚠️ **Note:** The TMDB API key is currently loaded client-side. For production, implement a backend proxy (see `api-proxy/` plan) to prevent key exposure.
-
-### Security Incident Response
-
-A cleanup script is provided at `scripts/security-cleanup.sh` for removing exposed secrets from Git history.
-
----
-
-## 🧪 Testing
-
-Tests are written with **Vitest** and **React Testing Library**.
+### Detonados (já prontos, sem banco)
+Os guias em `Frontend/public/games-content/naruto/nun0{1,2}-ps2/` (markdown + imagens + **PDF gerado** com `npm --prefix Backend run pdf`) são renderizados no frontend via fallback estático — o site mostra conteúdo mesmo com o backend desligado. Rode:
 
 ```bash
-# Run all tests
-npm test
-
-# Run with coverage
-npm run test:coverage
-
-# Watch mode
-npm test -- --watch
+cd Frontend && npm run dev
+# → http://localhost:5173/detonados
 ```
 
-### Coverage Report
+## 🧩 Módulos
 
-Coverage reports are generated in `/coverage` directory (HTML view available).
+| Módulo | Status | Descrição |
+|---|---|---|
+| Detonados | ✅ pronto | Lista + detalhe: hero, TOC, tabelas GFM, checklist 100% com progresso salvo em `localStorage`, download do PDF |
+| Auth | ✅ pronto | Registro/login JWT (access + refresh rotativo), perfil público |
+| Notícias / Games / Fórum | 🔄 em construção | Rotas e API prontos; páginas a ligar |
+| Quiz (+ diário) | 🔄 em construção | Banco de perguntas, runner com timer, XP por dificuldade, desafio diário 1x/dia |
+| Batalhas 1v1 | 🔄 em construção | Matchmaking, escada R$1.000→R$1.000.000, vidas (50:50/passar), Socket.io com ticks de servidor |
+| Ranking & Perfis | 🔄 em construção | Leaderboard por estação, níveis, badges, histórico |
 
----
+## 🎨 Diretrizes de UX/UI (plano de referência)
 
-## 🛠️ Development Guidelines
+- **Paleta**: `#FF4081` (vermelho Naruto) / `#00E5FF` (neon ciano), fundo `#121212`/`#0f0f1a`, texto branco
+- **Tipografia**: Inter/Poppins 600–700 (headings), Roboto/Open Sans 400–500 (body)
+- **Componentes**: `GameGuideCard`, `StoryProgressBar`, `ControlsOverlay`, `ShaderCacheSpinner`
+- **Acessibilidade (WCAG 2.1 AA)**: `aria-label` em botões, contraste ≥ 4.5:1, `aria-live="polite"` no progresso, `role="checkbox"` nas checklists, `prefers-reduced-motion` respeitado, alvos ≥ 44px
+- **Performance**: `React.lazy` + `Suspense` por módulo, imagens lazy, critical-path leve
+- **Responsivo**: 480 (1 coluna) / 768 (2) / 1024+ (3–4)
+- **SEO por página**: title < 60, description ≤ 160, Open Graph, canonical, JSON-LD `Article`
 
-### Code Quality Standards
+## 🔒 Segurança (resumo)
 
-- **TypeScript**: Strict mode enabled (`strict: true`)
-- **ESLint**: Custom rules for TypeScript, React, and security
-- **Formatting**: Prettier (auto-format on commit via lint-staged)
-- **Git Hooks**: Pre-commit hooks for lint + typecheck + tests
+- Secretas **nunca** no cliente: JWT access em memória, refresh hashado no Mongo (rotação, máx. 3 sessões)
+- Servidor é a fonte de verdade das batalhas (o cliente nunca calcula prêmio/timer)
+- Rate limiting por IP, validação zod, erros traduzidos (sem stack trace em produção)
+- CI: typecheck, lint, testes + coverage, `npm audit`, CodeQL e Semgrep
 
-### Architecture Principles
+## 📜 Licença
 
-- **SOLID** principles applied throughout
-- **Separation of Concerns**: Services, Components, Pages are fully isolated
-- **Type Safety**: Zero `any` types in production code
-- **Error Boundaries**: Planned for route-level error handling
-- **Performance**: Memoization, lazy loading, image optimization
+MIT — veja [LICENSE](LICENSE).
 
----
-
-## 📊 Observability
-
-- **Structured Logging**: Axios interceptors log API performance metrics
-- **Error Monitoring**: Centralized error handling with context
-- **Metrics**: Response time tracking via request interceptors
-- **Planned**: Sentry integration for production error tracking
-
----
-
-## 📖 API Reference
-
-This app consumes the [TMDB API v3](https://developer.themoviedb.org/docs).
-
-### Endpoints Used
-
-| Endpoint                        | Method | Description                |
-|---------------------------------|--------|----------------------------|
-| `/movie/popular`                | GET    | Popular movies             |
-| `/movie/now_playing`            | GET    | Currently in theaters      |
-| `/movie/top_rated`              | GET    | Top rated movies           |
-| `/movie/{id}`                   | GET    | Movie details (with credits/videos/similar) |
-| `/search/movie`                 | GET    | Search movies              |
-| `/genre/movie/list`             | GET    | Movie genres               |
-| `/discover/movie`               | GET    | Discover with filters      |
-
-All requests include `api_key` and `language=pt-BR` via Axios defaults.
-
----
-
-## 🗺️ Roadmap
-
-| Phase     | Feature                          | Status     |
-|-----------|----------------------------------|------------|
-| Phase 1  | TypeScript migration + Security  | ✅ Complete |
-| Phase 2  | Tests + CI/CD + SAST/DAST        | 🔄 In Progress |
-| Phase 3  | Backend proxy for API key        | ⏳ Planned |
-| Phase 4  | Authentication (JWT + Auth0)     | ⏳ Planned |
-| Phase 5  | Favorites + Dark Mode            | ⏳ Planned |
-| Phase 6  | Performance optimization (PWA)   | ⏳ Planned |
-
----
-
-## 📜 License
-
-MIT — see [LICENSE](LICENSE) file for details.
-
-TMDB API data © [The Movie Database](https://www.themoviedb.org/) — this product uses the TMDB API but is not endorsed or certified by TMDB.
-
----
-
-## 👨‍💻 Developer
-
-Built by **mvdevelop** — Computer Science student and junior developer passionate about **secure, type-safe web applications**.
-
-[GitHub](https://github.com/MvDevelop) | [LinkedIn](https://linkedin.com/in/mvdevelop)
-
----
-
-### Why This Project Stands Out
-
-> I built this project to demonstrate senior-level engineering practices despite being a junior developer. Key decisions:
-
-1. **TypeScript Strict Mode** from day one — zero `any` types, centralized types at `src/types/`
-2. **Security-first mindset** — rate limiting, input sanitization, secret management, security audit scripts
-3. **Production-grade tooling** — ESLint with security plugins, structured logging, comprehensive testing
-4. **Defense in depth** — multiple layers of protection: validation, sanitization, rate limiting, error handling
-5. **Observability built-in** — performance monitoring via interceptors, structured error logging
-
-These are the same practices I'd apply in a production environment. Questions or feedback? Open an issue!
+**Créditos**: dados de jogos importados de [MVPDB](https://api.md4.gp) (quando a chave está configurada).

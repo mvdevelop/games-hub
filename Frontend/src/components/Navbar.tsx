@@ -4,9 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   GiGamepad,
   GiHouse,
-  GiNewspaper,
   GiFire,
-  GiChatBubble,
   GiLightBulb,
   GiDuel,
   GiTrophy,
@@ -33,12 +31,10 @@ const Navbar: React.FC = () => {
     }
   };
 
+  // Apenas 5 itens — navegação enxuta (os demais módulos ficam na Home)
   const navLinks: NavLink[] = [
     { name: 'Início', path: '/', icon: <GiHouse size={20} /> },
-    { name: 'Notícias', path: '/news', icon: <GiNewspaper size={20} /> },
-    { name: 'Games', path: '/games', icon: <GiGamepad size={20} /> },
     { name: 'Detonados', path: '/detonados', icon: <GiFire size={20} /> },
-    { name: 'Fórum', path: '/forum', icon: <GiChatBubble size={20} /> },
     { name: 'Quiz', path: '/quiz', icon: <GiLightBulb size={20} /> },
     { name: 'Batalhas', path: '/battles', icon: <GiDuel size={20} /> },
     { name: 'Ranking', path: '/ranking', icon: <GiTrophy size={20} /> },

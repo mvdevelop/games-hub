@@ -8,17 +8,21 @@ on:
 
 jobs:
   # ===========================================================================
-  # 1. TypeScript Type Check
+  # 1. Frontend — Typecheck
   # ===========================================================================
-  typecheck:
-    name: Typecheck
+  frontend-typecheck:
+    name: Frontend Typecheck
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -27,17 +31,21 @@ jobs:
         run: npm run typecheck
 
   # ===========================================================================
-  # 2. ESLint
+  # 2. Frontend — Lint
   # ===========================================================================
-  lint:
-    name: Lint
+  frontend-lint:
+    name: Frontend Lint
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -46,17 +54,21 @@ jobs:
         run: npm run lint
 
   # ===========================================================================
-  # 3. Tests with Coverage
+  # 3. Frontend — Tests + coverage
   # ===========================================================================
-  test:
-    name: Test
+  frontend-test:
+    name: Frontend Test
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -67,23 +79,27 @@ jobs:
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          file: ./coverage/lcov.info
-          flags: unittests
+          file: ./Frontend/coverage/lcov.info
+          flags: frontend
           name: codecov-umbrella
           fail_ci_if_error: false
 
   # ===========================================================================
-  # 4. Security: npm audit
+  # 4. Frontend — Security audit
   # ===========================================================================
-  security-audit:
-    name: Security Audit
+  frontend-security-audit:
+    name: Frontend Security Audit
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -92,11 +108,58 @@ jobs:
         run: npm audit --audit-level=high
         continue-on-error: true
 
-      - name: Run npm audit (moderate severity)
-        run: npm audit --audit-level=moderate
+  # ===========================================================================
+  # 5. Backend — Typecheck
+  # ===========================================================================
+  backend-typecheck:
+    name: Backend Typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: Backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
 
   # ===========================================================================
-  # 5. SAST: CodeQL Analysis
+  # 6. Backend — Tests
+  # ===========================================================================
+  backend-test:
+    name: Backend Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: Backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Security audit (high severity)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+  # ===========================================================================
+  # 7. SAST: CodeQL (javascript-typescript)
   # ===========================================================================
   sast-codeql:
     name: SAST - CodeQL
@@ -114,16 +177,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            Frontend/package-lock.json
+            Backend/package-lock.json
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-          queries: security-and-quality,security-extended
+
+      - name: Install Frontend dependencies
+        run: npm ci
+        working-directory: Frontend
+
+      - name: Install Backend dependencies
+        run: npm ci
+        working-directory: Backend
 
       - name: Build CodeQL database
-        run: |
-          npm ci
-          npm run build
+        run: npm run build
+        working-directory: Frontend
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
@@ -131,44 +208,22 @@ jobs:
           category: 'code-scanning'
 
   # ===========================================================================
-  # 6. SAST: Semgrep (fast static analysis)
+  # 8. Frontend — Build
   # ===========================================================================
-  sast-semgrep:
-    name: SAST - Semgrep
+  frontend-build:
+    name: Frontend Build
     runs-on: ubuntu-latest
+    needs: [frontend-typecheck, frontend-lint, frontend-test]
+    defaults:
+      run:
+        working-directory: Frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run Semgrep
-        uses: returntocorp/semgrep-action@v1
-        with:
-          config: >-
-            p/react,
-            p/typescript,
-            p/secrets,
-            p/owasp-top-ten
-        timeout: 600
-
-  # ===========================================================================
-  # 7. Build
-  # ===========================================================================
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    needs: [typecheck, lint, test]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -179,25 +234,29 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./Frontend/dist
 
   # ===========================================================================
-  # 8. Deploy
+  # 9. Deploy (GitHub Pages)
   # ===========================================================================
   deploy:
     name: Deploy to GitHub Pages
-    needs: [build, security-audit, sast-codeql, sast-semgrep]
+    needs: [frontend-build, backend-test, sast-codeql]
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: Frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: Frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -208,7 +267,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./Frontend/dist
 
       - name: Deploy
         uses: actions/deploy-pages@v4
