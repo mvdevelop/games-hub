@@ -1,0 +1,37 @@
+import type { Request, Response } from 'express';
+import * as gamesService from '../services/games.service.js';
+
+export async function list(req: Request, res: Response): Promise<void> {
+  const { platform, genre, search, page, limit, daily } = req.query as Record<
+    string,
+    string | undefined
+  >;
+  const result = await gamesService.listGames({
+    platform,
+    genre,
+    search,
+    daily: daily === '1' || daily === 'true',
+    page: page ? Number(page) : undefined,
+    limit: limit ? Number(limit) : undefined,
+  });
+  res.json(result);
+}
+
+export async function getBySlug(req: Request, res: Response): Promise<void> {
+  const result = await gamesService.getGameBySlug(req.params.slug);
+  res.json(result);
+}
+
+export async function create(req: Request, res: Response): Promise<void> {
+  const doc = await gamesService.createGame(req.body);
+  res.status(201).json({ game: doc });
+}
+
+export async function createReview(req: Request, res: Response): Promise<void> {
+  const doc = await gamesService.createReview(req.user!.id, req.body);
+  res.status(201).json({ review: doc });
+}
+
+export async function platforms(req: Request, res: Response): Promise<void> {
+  res.json({ platforms: gamesService.listPlatforms() });
+}
