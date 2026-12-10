@@ -4,7 +4,7 @@ import { slugify, generateRoomCode } from '../src/utils/slug.js';
 describe('slugify', () => {
   it('remove acentos e normaliza', () => {
     expect(slugify('Detonado: Naruto — Ninja!')).toBe('detonado-naruto-ninja');
-    expect(slugify('Ação & Reação')).toBe('acao-acao');
+    expect(slugify('Ação & Reação')).toBe('acao-reacao');
   });
 
   it('troca espaços por hífens', () => {

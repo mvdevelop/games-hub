@@ -28,10 +28,10 @@ describe('battleScoring', () => {
   });
 
   it('pointsForWin é prêmio/1000 + bônus de 500', () => {
-    // 1000/1000 + 500 = 600
-    expect(pointsForWin(0)).toBe(600);
-    // 1_000_000/1000 + 500 = 100500
-    expect(pointsForWin(14)).toBe(100_500);
+    // 1000/1000 = 1 → 1 + 500 = 501
+    expect(pointsForWin(0)).toBe(501);
+    // 1_000_000/1000 = 1000 → 1000 + 500 = 1500
+    expect(pointsForWin(14)).toBe(1_500);
   });
 
   it('pointsForLoss aplica a regra de checkpoint', () => {
