@@ -1,15 +1,10 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  GiGamepad,
-  GiHouse,
-  GiFire,
-  GiLightBulb,
-  GiDuel,
-  GiTrophy,
-} from 'react-icons/gi';
-import { FaSearch } from 'react-icons/fa';
+import { GiGamepad, GiHouse, GiFire, GiLightBulb, GiDuel, GiTrophy } from 'react-icons/gi';
+import { FaSearch, FaUser, FaRightFromBracket, FaCircleDown } from 'react-icons/fa6';
+import { GiCrown } from 'react-icons/gi';
+import { useAuth } from '../contexts/AuthContext';
 
 interface NavLink {
   name: string;
@@ -19,19 +14,21 @@ interface NavLink {
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/games?search=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/detonados?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
       setIsMenuOpen(false);
     }
   };
 
-  // Apenas 5 itens — navegação enxuta (os demais módulos ficam na Home)
+  // 5 itens — navegação enxuta (perfil/ranking acessados pelo menu do usuário)
   const navLinks: NavLink[] = [
     { name: 'Início', path: '/', icon: <GiHouse size={20} /> },
     { name: 'Detonados', path: '/detonados', icon: <GiFire size={20} /> },
@@ -40,27 +37,97 @@ const Navbar: React.FC = () => {
     { name: 'Ranking', path: '/ranking', icon: <GiTrophy size={20} /> },
   ];
 
+  const handleLogout = async (): Promise<void> => {
+    setUserMenuOpen(false);
+    await logout();
+    navigate('/');
+  };
+
+  const userChip = user ? (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setUserMenuOpen((v) => !v)}
+        className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm transition-colors hover:border-pink-500/60"
+        aria-haspopup="menu"
+        aria-expanded={userMenuOpen}
+        aria-label={`Menu do usuário ${user.displayName}`}
+      >
+        <GiCrown size={16} className="text-yellow-400" />
+        <span className="max-w-24 truncate text-zinc-200">{user.displayName}</span>
+        <span className="rounded-full bg-pink-600/30 px-2 py-0.5 text-xs font-semibold text-pink-300">
+          {user.points.toLocaleString()} pts
+        </span>
+      </button>
+
+      {userMenuOpen && (
+        <div
+          role="menu"
+          className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-zinc-700 bg-zinc-900 p-2 shadow-2xl"
+        >
+          <div className="border-b border-zinc-800 px-3 py-2">
+            <p className="truncate font-semibold text-white">{user.username}</p>
+            <p className="text-xs text-zinc-400">
+              Nível {user.level} · {user.xp.toLocaleString()} XP
+            </p>
+          </div>
+          <Link
+            to="/profile"
+            role="menuitem"
+            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white"
+            onClick={() => setUserMenuOpen(false)}
+          >
+            <FaUser size={14} /> Meu perfil
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => void handleLogout()}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white"
+          >
+            <FaRightFromBracket size={14} /> Sair
+          </button>
+        </div>
+      )}
+    </div>
+  ) : (
+    <div className="flex items-center gap-2">
+      <Link
+        to="/login"
+        className="hidden rounded-lg px-3 py-1.5 text-sm text-zinc-300 transition-colors hover:text-white sm:block"
+      >
+        Entrar
+      </Link>
+      <Link
+        to="/register"
+        className="rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-3 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+      >
+        Registrar
+      </Link>
+    </div>
+  );
+
   return (
-    <nav className="fixed top-0 w-full bg-gray-900/95 backdrop-blur-md z-50 border-b border-gray-800">
+    <nav className="fixed top-0 w-full border-b border-zinc-800 bg-zinc-950/95 backdrop-blur-md z-50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+          <Link to="/" className="flex items-center space-x-2" aria-label="Games-Hub — Início">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500">
               <GiGamepad className="text-white" size={24} />
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-pink-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
               Games-Hub
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-5">
+          {/* Desktop Navigation (5 itens) */}
+          <div className="hidden items-center space-x-5 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors"
+                className="flex items-center space-x-2 text-zinc-300 transition-colors hover:text-white"
               >
                 {link.icon}
                 <span className="text-sm">{link.name}</span>
@@ -68,71 +135,67 @@ const Navbar: React.FC = () => {
             ))}
           </div>
 
-          {/* Search Bar Desktop */}
-          <div className="hidden md:block w-64">
-            <form onSubmit={handleSearch} className="relative">
+          {/* Busca (desktop) + usuário */}
+          <div className="hidden items-center space-x-4 md:flex">
+            <form onSubmit={handleSearch} className="relative w-56">
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar games..."
-                className="w-full px-3 py-2 pl-10 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-white text-sm"
-                aria-label="Buscar games"
+                placeholder="Buscar..."
+                aria-label="Buscar"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2 pl-9 pr-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
               />
-              <FaSearch className="absolute left-3 top-2.5 text-gray-400" size={16} />
+              <FaSearch className="absolute left-2.5 top-2 text-zinc-400" size={14} />
             </form>
+            {userChip}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Botão mobile */}
           <button
-            className="lg:hidden text-gray-300 hover:text-white"
+            type="button"
+            className="text-zinc-300 transition-colors hover:text-white lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Alternar menu"
             aria-expanded={isMenuOpen}
           >
-            <GiGamepad size={28} />
+            {isMenuOpen ? <FaCircleDown size={24} /> : <GiGamepad size={26} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="lg:hidden mt-4 p-4 bg-gray-800 rounded-lg border border-gray-700">
-            <div className="space-y-3">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className="flex items-center space-x-3 p-2 text-gray-300 hover:text-white hover:bg-gray-700 rounded-md transition"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.icon}
-                  <span>{link.name}</span>
-                </Link>
-              ))}
-              <form
-                onSubmit={handleSearch}
-                className="pt-3 border-t border-gray-700 relative"
+          <div className="mt-4 space-y-3 rounded-lg border border-zinc-700 bg-zinc-900 p-4 lg:hidden">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                to={link.path}
+                className="flex items-center space-x-3 p-2 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+                onClick={() => setIsMenuOpen(false)}
               >
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar..."
-                  className="w-full px-3 py-2 pl-10 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
-                  aria-label="Buscar"
-                />
-                <FaSearch
-                  className="absolute left-3 top-2.5 text-gray-400"
-                  size={16}
-                />
-                <button
-                  type="submit"
-                  className="w-full mt-2 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-md hover:opacity-90 transition"
-                >
-                  Buscar
-                </button>
-              </form>
-            </div>
+                {link.icon}
+                <span>{link.name}</span>
+              </Link>
+            ))}
+            <form onSubmit={handleSearch} className="relative border-t border-zinc-700 pt-3">
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Buscar..."
+                aria-label="Buscar"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 py-2 pl-9 pr-3 text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+              />
+              <FaSearch className="absolute left-3 top-2 text-zinc-400" size={14} />
+              <button
+                type="submit"
+                className="mt-2 w-full rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 py-2 text-sm font-semibold text-white"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Buscar
+              </button>
+            </form>
+            <div className="border-t border-zinc-700 pt-3">{userChip}</div>
           </div>
         )}
       </div>

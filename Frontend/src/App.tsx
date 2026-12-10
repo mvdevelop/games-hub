@@ -2,8 +2,12 @@ import { Routes, Route, Link } from 'react-router-dom';
 import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
 import Navbar from './components/Navbar';
 import ErrorBoundary from './components/ErrorBoundary';
+import ProtectedRoute from './components/ProtectedRoute';
 import WalkthroughsList from './pages/detonados/WalkthroughsList';
 import WalkthroughDetail from './pages/detonados/WalkthroughDetail';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import Profile from './pages/Profile';
 
 /**
  * Home provisória: hero + módulos do site.
@@ -105,6 +109,13 @@ function App() {
             {/* Detonados (renderiza Frontend/public/games-content) */}
             <Route path="/detonados" element={<WalkthroughsList />} />
             <Route path="/detonados/:slug" element={<WalkthroughDetail />} />
+
+            {/* Auth */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+
+            {/* Perfil (protegido) */}
+            <Route path="/profile" element={<Profile />} />
 
             {/* Demais módulos — placeholders até as Fases 3-4 */}
             <Route path="/quiz" element={<ComingSoon title="Quiz" />} />
