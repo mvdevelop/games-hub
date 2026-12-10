@@ -273,7 +273,7 @@ async function seedWalkthroughs(users: UserDocument[], games: GameDocument[]): P
         const fs = await import('node:fs');
         const path = await import('node:path');
         const md = fs.readFileSync(
-          path.resolve(process.cwd(), '../../public/games-content/naruto/nun01-ps2/walkthrough.md'),
+          path.resolve(process.cwd(), '../Frontend/public/games-content/naruto/nun01-ps2/walkthrough.md'),
           'utf8',
         );
         body = md;
@@ -301,7 +301,7 @@ async function seedWalkthroughs(users: UserDocument[], games: GameDocument[]): P
         const fs = await import('node:fs');
         const path = await import('node:path');
         const md = fs.readFileSync(
-          path.resolve(process.cwd(), '../../public/games-content/naruto/nun02-ps2/walkthrough.md'),
+          path.resolve(process.cwd(), '../Frontend/public/games-content/naruto/nun02-ps2/walkthrough.md'),
           'utf8',
         );
         body = md;
