@@ -1,7 +1,17 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Menu, X, Home, Film, User } from 'lucide-react';
+import {
+  GiGamepad,
+  GiHouse,
+  GiNewspaper,
+  GiFire,
+  GiChatBubble,
+  GiLightBulb,
+  GiDuel,
+  GiTrophy,
+} from 'react-icons/gi';
+import { FaSearch } from 'react-icons/fa';
 
 interface NavLink {
   name: string;
@@ -17,17 +27,21 @@ const Navbar: React.FC = () => {
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/search/${encodeURIComponent(searchQuery)}`);
+      navigate(`/games?search=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
       setIsMenuOpen(false);
     }
   };
 
   const navLinks: NavLink[] = [
-    { name: 'Início', path: '/', icon: <Home size={20} /> },
-    { name: 'Filmes', path: '/movies-library', icon: <Film size={20} /> },
-    { name: 'Séries', path: '/tv-shows', icon: <Film size={20} /> },
-    { name: 'Minha Lista', path: '/my-list', icon: <User size={20} /> },
+    { name: 'Início', path: '/', icon: <GiHouse size={20} /> },
+    { name: 'Notícias', path: '/news', icon: <GiNewspaper size={20} /> },
+    { name: 'Games', path: '/games', icon: <GiGamepad size={20} /> },
+    { name: 'Detonados', path: '/detonados', icon: <GiFire size={20} /> },
+    { name: 'Fórum', path: '/forum', icon: <GiChatBubble size={20} /> },
+    { name: 'Quiz', path: '/quiz', icon: <GiLightBulb size={20} /> },
+    { name: 'Batalhas', path: '/battles', icon: <GiDuel size={20} /> },
+    { name: 'Ranking', path: '/ranking', icon: <GiTrophy size={20} /> },
   ];
 
   return (
@@ -37,15 +51,15 @@ const Navbar: React.FC = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
-              <Film className="text-white" />
+              <GiGamepad className="text-white" size={24} />
             </div>
             <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              MovieLib
+              Games-Hub
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-5">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -53,47 +67,41 @@ const Navbar: React.FC = () => {
                 className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors"
               >
                 {link.icon}
-                <span>{link.name}</span>
+                <span className="text-sm">{link.name}</span>
               </Link>
             ))}
           </div>
 
           {/* Search Bar Desktop */}
-          <div className="hidden md:block w-96">
+          <div className="hidden md:block w-64">
             <form onSubmit={handleSearch} className="relative">
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar filmes, séries..."
-                className="w-full px-4 py-2 pl-10 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
-                aria-label="Buscar filmes"
+                placeholder="Buscar games..."
+                className="w-full px-3 py-2 pl-10 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-white text-sm"
+                aria-label="Buscar games"
               />
-              <Search className="absolute left-3 top-2.5 text-gray-400" size={20} />
-              <button
-                type="submit"
-                className="absolute right-2 top-2 px-3 py-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-md hover:opacity-90 transition"
-              >
-                Buscar
-              </button>
+              <FaSearch className="absolute left-3 top-2.5 text-gray-400" size={16} />
             </form>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-300 hover:text-white"
+            className="lg:hidden text-gray-300 hover:text-white"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Alternar menu"
             aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            <GiGamepad size={28} />
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 p-4 bg-gray-800 rounded-lg border border-gray-700 animate-fade-in">
-            <div className="space-y-4">
+          <div className="lg:hidden mt-4 p-4 bg-gray-800 rounded-lg border border-gray-700">
+            <div className="space-y-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -105,30 +113,25 @@ const Navbar: React.FC = () => {
                   <span>{link.name}</span>
                 </Link>
               ))}
-
-              {/* Search Bar Mobile */}
               <form
                 onSubmit={handleSearch}
-                className="pt-4 border-t border-gray-700"
+                className="pt-3 border-t border-gray-700 relative"
               >
-                <div className="relative">
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Buscar..."
-                    className="w-full px-4 py-2 pl-10 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
-                    aria-label="Buscar"
-                  />
-                  <Search
-                    className="absolute left-3 top-2.5 text-gray-400"
-                    size={20}
-                  />
-                </div>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar..."
+                  className="w-full px-3 py-2 pl-10 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
+                  aria-label="Buscar"
+                />
+                <FaSearch
+                  className="absolute left-3 top-2.5 text-gray-400"
+                  size={16}
+                />
                 <button
                   type="submit"
                   className="w-full mt-2 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-md hover:opacity-90 transition"
-                  onClick={() => setIsMenuOpen(false)}
                 >
                   Buscar
                 </button>

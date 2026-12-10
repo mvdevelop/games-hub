@@ -1,12 +1,15 @@
 {
-  "homepage": "https://MvDevelop.github.io/Movies_Library",
-  "name": "movies_lb",
+  "homepage": "https://MvDevelop.github.io/games-hub",
+  "name": "games-hub",
+  "description": "Games-Hub — plataforma multiplataforma de notícias, detonados, fórum, quiz, batalhas e ranking de games",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "dev:server": "npm --prefix server run dev",
+    "seed": "npm --prefix server run seed",
+    "build": "tsc --noEmit && vite build",
     "lint": "eslint . --ext js,jsx,ts,tsx --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint . --ext js,jsx,ts,tsx --fix",
     "typecheck": "tsc --noEmit",
