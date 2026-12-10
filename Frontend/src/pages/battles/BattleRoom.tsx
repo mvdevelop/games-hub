@@ -129,27 +129,6 @@ export default function BattleRoom() {
     [refreshUser],
   );
 
-  const advanceLocal = useCallback((): void => {
-    setLocal((s) => {
-      const nextIndex = s.ladderIndex + 1;
-      if (nextIndex >= LADDER.length - 1) {
-        // topo → vitória
-        return { ...s, ladderIndex: LADDER.length - 1 };
-      }
-      const q = nextCpuQuestion(s.questionId);
-      return {
-        ...s,
-        ladderIndex: nextIndex,
-        currentTurn: s.currentTurn === 'you' ? 'bot' : 'you',
-        question: q ?? s.question,
-        questionId: q ? q.id : s.questionId,
-        hidden: [],
-        deadline: Date.now() + 30_000,
-      };
-    });
-    setCountdown(30);
-  }, [nextCpuQuestion]);
-
   const answerLocal = useCallback(
     (choice: number) => {
       setLocal((s) => {

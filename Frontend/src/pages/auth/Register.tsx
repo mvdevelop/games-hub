@@ -55,7 +55,13 @@ export default function Register() {
           </p>
         </div>
 
-        <form onSubmit={submit} className="space-y-4" noValidate>
+        <form
+          onSubmit={(e) => {
+            void submit(e);
+          }}
+          className="space-y-4"
+          noValidate
+        >
           <div>
             <label htmlFor="reg-username" className="mb-1 block text-sm text-zinc-300">
               Username

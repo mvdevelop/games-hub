@@ -2,7 +2,6 @@ import { Routes, Route, Link } from 'react-router-dom';
 import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
 import Navbar from './components/Navbar';
 import ErrorBoundary from './components/ErrorBoundary';
-import ProtectedRoute from './components/ProtectedRoute';
 import WalkthroughsList from './pages/detonados/WalkthroughsList';
 import WalkthroughDetail from './pages/detonados/WalkthroughDetail';
 import Login from './pages/auth/Login';

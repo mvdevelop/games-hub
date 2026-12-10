@@ -31,7 +31,7 @@ export const authApi = {
 /**
  * Sessão de login/registro: guarda o refresh e popula o access em memória.
  */
-export async function establishSession(result: AuthResponse): Promise<void> {
+export function establishSession(result: AuthResponse): void {
   localStorage.setItem('gh_refresh', result.tokens.refreshToken);
   setAccessToken(result.tokens.accessToken);
 }

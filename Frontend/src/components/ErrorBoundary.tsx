@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types -- Props validados por TypeScript */
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 interface Props {

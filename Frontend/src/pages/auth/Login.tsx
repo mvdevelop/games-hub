@@ -43,7 +43,13 @@ export default function Login() {
           </p>
         </div>
 
-        <form onSubmit={submit} className="space-y-4" noValidate>
+        <form
+          onSubmit={(e) => {
+            void submit(e);
+          }}
+          className="space-y-4"
+          noValidate
+        >
           <div>
             <label htmlFor="login-email" className="mb-1 block text-sm text-zinc-300">
               E-mail
