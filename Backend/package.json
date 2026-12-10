@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "tsx src/scripts/seed.ts",
-    "db:import": "tsx src/scripts/mvpdb-import.ts",
+    "db:import": "tsx src/scripts/import-free-apis.ts",
+    "db:mvpdb": "tsx src/scripts/mvpdb-import.ts",
     "pdf": "tsx src/scripts/make-pdf.ts",
     "typecheck": "tsc --noEmit"
   },
