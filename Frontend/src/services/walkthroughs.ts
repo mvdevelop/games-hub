@@ -56,14 +56,17 @@ async function fetchMarkdown(path: string): Promise<string> {
 const seedAuthor = { id: 'seed', username: 'games-hub', displayName: 'Games-Hub' };
 
 export const walkthroughsApi = {
-  list: () => http.get<{ items: Walkthrough[] }>('/walkthroughs'),
+  /** Backend monta as rotas em /api/v1 (dev: proxy do Vite → :3000). */
+  list: () => http.get<{ items: Walkthrough[] }>('/api/v1/walkthroughs'),
 
-  get: (slug: string) => http.get<{ walkthrough: WalkthroughDetail }>(`/walkthroughs/${slug}`),
+  get: (slug: string) => http.get<{ walkthrough: WalkthroughDetail }>(`/api/v1/walkthroughs/${slug}`),
 
-  /** Busca via API; se o backend estiver offline, cai no catálogo estático. */
+  /** Busca via API; se o backend estiver offline (ou responder HTML), cai no catálogo estático. */
   async getWithFallback(slug: string): Promise<{ item: WalkthroughDetail; source: 'api' | 'static' }> {
     try {
       const res = await this.get(slug);
+      // em dev sem backend, o Vite devolve o index.html (200) — valida o shape
+      if (!res.data?.walkthrough) throw new Error('API indisponível');
       return { item: res.data.walkthrough, source: 'api' };
     } catch {
       const found = STATIC_WALKTHROUGHS.find((w) => w.slug === slug);
@@ -82,6 +85,8 @@ export const walkthroughsApi = {
   async listWithFallback(): Promise<{ items: Walkthrough[]; source: 'api' | 'static' }> {
     try {
       const res = await this.list();
+      // em dev sem backend, o Vite devolve o index.html (200) — valida o shape
+      if (!Array.isArray(res.data?.items)) throw new Error('API indisponível');
       return { items: res.data.items, source: 'api' };
     } catch {
       const items: Walkthrough[] = await Promise.all(

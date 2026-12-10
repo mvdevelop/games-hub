@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
 import Navbar from './components/Navbar';
+import ErrorBoundary from './components/ErrorBoundary';
 import WalkthroughsList from './pages/detonados/WalkthroughsList';
 import WalkthroughDetail from './pages/detonados/WalkthroughDetail';
 
@@ -97,32 +98,34 @@ function App() {
     <div className="min-h-screen bg-zinc-950 text-white">
       <Navbar />
       <main className="container mx-auto px-4 pt-24">
-        <Routes>
-          <Route path="/" element={<Home />} />
+        <ErrorBoundary>
+          <Routes>
+            <Route path="/" element={<Home />} />
 
-          {/* Detonados (renderiza Frontend/public/games-content) */}
-          <Route path="/detonados" element={<WalkthroughsList />} />
-          <Route path="/detonados/:slug" element={<WalkthroughDetail />} />
+            {/* Detonados (renderiza Frontend/public/games-content) */}
+            <Route path="/detonados" element={<WalkthroughsList />} />
+            <Route path="/detonados/:slug" element={<WalkthroughDetail />} />
 
-          {/* Demais módulos — placeholders até as Fases 3-4 */}
-          <Route path="/quiz" element={<ComingSoon title="Quiz" />} />
-          <Route path="/battles" element={<ComingSoon title="Batalhas" />} />
-          <Route path="/ranking" element={<ComingSoon title="Ranking" />} />
+            {/* Demais módulos — placeholders até as Fases 3-4 */}
+            <Route path="/quiz" element={<ComingSoon title="Quiz" />} />
+            <Route path="/battles" element={<ComingSoon title="Batalhas" />} />
+            <Route path="/ranking" element={<ComingSoon title="Ranking" />} />
 
-          {/* Compatibilidade histórica + 404 */}
-          <Route
-            path="*"
-            element={
-              <div className="text-center py-20">
-                <h2 className="text-3xl font-bold text-white mb-4">404</h2>
-                <p className="text-zinc-400 mb-6">Página não encontrada.</p>
-                <Link to="/" className="text-pink-400 hover:text-pink-300">
-                  Voltar para a página inicial
-                </Link>
-              </div>
-            }
-          />
-        </Routes>
+            {/* Compatibilidade histórica + 404 */}
+            <Route
+              path="*"
+              element={
+                <div className="text-center py-20">
+                  <h2 className="text-3xl font-bold text-white mb-4">404</h2>
+                  <p className="text-zinc-400 mb-6">Página não encontrada.</p>
+                  <Link to="/" className="text-pink-400 hover:text-pink-300">
+                    Voltar para a página inicial
+                  </Link>
+                </div>
+              }
+            />
+          </Routes>
+        </ErrorBoundary>
       </main>
 
       <footer className="mt-20 py-8 border-t border-zinc-800">

@@ -84,9 +84,10 @@ export default function WalkthroughsList() {
   }, []);
 
   const filtered = useMemo(() => {
+    const safeItems = Array.isArray(items) ? items : [];
     const t = query.trim().toLowerCase();
-    if (!t) return items;
-    return items.filter(
+    if (!t) return safeItems;
+    return safeItems.filter(
       (w) =>
         w.title.toLowerCase().includes(t) ||
         w.game.toLowerCase().includes(t) ||

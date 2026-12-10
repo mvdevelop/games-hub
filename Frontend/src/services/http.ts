@@ -65,7 +65,7 @@ export async function refreshAccessToken(): Promise<string | null> {
   if (!refreshing) {
     refreshing = axios
       .post<{ user: unknown; tokens: { accessToken: string; refreshToken: string } }>(
-        `${import.meta.env.VITE_API_URL || ''}/auth/refresh`,
+        `${import.meta.env.VITE_API_URL || ''}/api/v1/auth/refresh`,
         { refreshToken },
       )
       .then((res) => {
@@ -85,4 +85,3 @@ export async function refreshAccessToken(): Promise<string | null> {
   return refreshing;
 }
 
-export type { AxiosRequestConfig };
