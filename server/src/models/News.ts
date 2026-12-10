@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface NewsDoc {
   _id: Types.ObjectId;
@@ -38,6 +38,7 @@ const newsSchema = new Schema<NewsDoc>(
   { timestamps: true },
 );
 
-export const News = model<HydratedDocument<NewsDoc>>('News', newsSchema);
+export const News = model<NewsDoc>('News', newsSchema);
 
-export type NewsDocDocument = HydratedDocument<NewsDoc>;
+
+export type NewsDocument = HydratedDocument<NewsDoc>;

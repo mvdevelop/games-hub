@@ -12,7 +12,7 @@ import {
   notFound,
   unauthorized,
 } from '../utils/apiError.js';
-import type { UserDoc } from '../models/User.js';
+import type { Badge, UserDocument } from '../models/User.js';
 
 const MAX_ACTIVE_REFRESH_TOKENS = 3;
 
@@ -22,9 +22,31 @@ export interface AuthTokens {
 }
 
 /**
+ * Fonte do perfil público — aceita tanto o doc hydrated quanto o resultado
+ * de `.lean()` (mesmo shape, menos métodos).
+ */
+export interface PublicProfileInput {
+  _id: { toString(): string };
+  username: string;
+  displayName: string;
+  role: string;
+  avatarUrl: string | null;
+  points: number;
+  xp: number;
+  level: number;
+  currentStreak: number;
+  bestStreak: number;
+  badges: Badge[];
+  quizzesCompleted: number;
+  battlesWon: number;
+  battlesLost: number;
+  createdAt: Date;
+}
+
+/**
  * Retorna o "profile público" de um usuário (sem campos sensíveis).
  */
-export function publicProfile(user: UserDoc) {
+export function publicProfile(user: PublicProfileInput) {
   return {
     id: user._id.toString(),
     username: user.username,
@@ -44,7 +66,7 @@ export function publicProfile(user: UserDoc) {
   };
 }
 
-function issueTokens(user: UserDoc): Promise<AuthTokens> {
+function issueTokens(user: UserDocument): Promise<AuthTokens> {
   const accessToken = signAccessToken({
     id: user._id.toString(),
     username: user.username,
@@ -57,7 +79,7 @@ function issueTokens(user: UserDoc): Promise<AuthTokens> {
 /**
  * Armazena o hash do refresh token (máx. N ativos, rotacionando).
  */
-async function storeRefreshToken(user: UserDoc, token: string): Promise<void> {
+async function storeRefreshToken(user: UserDocument, token: string): Promise<void> {
   user.refreshTokens.push({
     tokenHash: hashRefreshToken(token),
     createdAt: new Date(),

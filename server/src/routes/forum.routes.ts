@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import * as controller from '../controllers/forum.controller.js';
-import { adminMiddleware, authMiddleware } from '../middleware/auth.js';
+import { adminMiddleware } from '../middleware/admin.js';
+import { authMiddleware } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { z } from 'zod';
 

@@ -4,7 +4,7 @@ import { BattleRoom } from '../models/BattleRoom.js';
 import { publicProfile } from './auth.service.js';
 import { notFound } from '../utils/apiError.js';
 import { levelFromXp, pointsForWin, pointsForLoss } from '../utils/battleScoring.js';
-import type { Badge } from '../models/User.js';
+import type { Badge, UserDocument } from '../models/User.js';
 
 /**
  * Somas o usuário em +points e +xp, recalculando nível.
@@ -111,7 +111,7 @@ const BADGE_DEFINITIONS: Omit<Badge, 'earnedAt'>[] = [
   { code: 'quiz-100', name: '100 Quizzes' },
 ];
 
-function hasBadge(user: User, code: string): boolean {
+function hasBadge(user: UserDocument, code: string): boolean {
   return user.badges.some((b) => b.code === code);
 }
 
@@ -119,7 +119,7 @@ function hasBadge(user: User, code: string): boolean {
  * Avalia condições de badge de forma idempotente (checagem por `code`).
  * Chamado após quiz/batalha concluída.
  */
-export async function evaluateBadges(user: User): Promise<Badge[]> {
+export async function evaluateBadges(user: UserDocument): Promise<Badge[]> {
   const newlyEarned: Badge[] = [];
 
   const grant = (code: string, name: string): void => {

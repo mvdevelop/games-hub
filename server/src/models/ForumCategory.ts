@@ -1,4 +1,4 @@
-import { Schema, model } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface ForumCategoryDoc {
   _id: Types.ObjectId;
@@ -20,9 +20,10 @@ const forumCategorySchema = new Schema<ForumCategoryDoc>(
   { timestamps: true },
 );
 
-export const ForumCategory = model<HydratedDocument<ForumCategoryDoc>>(
+export const ForumCategory = model<ForumCategoryDoc>(
   'ForumCategory',
   forumCategorySchema,
 );
 
-export type ForumCategoryDocDocument = HydratedDocument<ForumCategoryDoc>;
+
+export type ForumCategoryDocument = HydratedDocument<ForumCategoryDoc>;

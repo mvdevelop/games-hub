@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface LeaderboardSnapshotDoc {
   _id: Types.ObjectId;
@@ -25,9 +25,10 @@ const snapshotSchema = new Schema<LeaderboardSnapshotDoc>(
 
 snapshotSchema.index({ season: 1, rank: 1 }, { unique: true });
 
-export const LeaderboardSnapshot = model<HydratedDocument<LeaderboardSnapshotDoc>>(
+export const LeaderboardSnapshot = model<LeaderboardSnapshotDoc>(
   'LeaderboardSnapshot',
   snapshotSchema,
 );
 
-export type LeaderboardSnapshotDocDocument = HydratedDocument<LeaderboardSnapshotDoc>;
+
+export type LeaderboardSnapshotDocument = HydratedDocument<LeaderboardSnapshotDoc>;

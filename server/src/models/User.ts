@@ -1,4 +1,4 @@
-import { Schema, model } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface RefreshTokenEntry {
   tokenHash: string;
@@ -92,6 +92,7 @@ const userSchema = new Schema<UserDoc>(
 
 userSchema.index({ points: -1 }); // leaderboard
 
-export const User = model<HydratedDocument<UserDoc>>('User', userSchema);
+export const User = model<UserDoc>('User', userSchema);
 
-export type UserDocDocument = HydratedDocument<UserDoc>;
+
+export type UserDocument = HydratedDocument<UserDoc>;

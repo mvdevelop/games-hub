@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export type Platform =
   | 'pc'
@@ -50,6 +50,7 @@ const gameSchema = new Schema<GameDoc>(
   { timestamps: true },
 );
 
-export const Game = model<HydratedDocument<GameDoc>>('Game', gameSchema);
+export const Game = model<GameDoc>('Game', gameSchema);
 
-export type GameDocDocument = HydratedDocument<GameDoc>;
+
+export type GameDocument = HydratedDocument<GameDoc>;

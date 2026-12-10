@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface ThreadDoc {
   _id: Types.ObjectId;
@@ -49,6 +49,7 @@ const threadSchema = new Schema<ThreadDoc>(
   { timestamps: true },
 );
 
-export const Thread = model<HydratedDocument<ThreadDoc>>('Thread', threadSchema);
+export const Thread = model<ThreadDoc>('Thread', threadSchema);
 
-export type ThreadDocDocument = HydratedDocument<ThreadDoc>;
+
+export type ThreadDocument = HydratedDocument<ThreadDoc>;

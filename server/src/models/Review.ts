@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface ReviewDoc {
   _id: Types.ObjectId;
@@ -36,6 +36,7 @@ const reviewSchema = new Schema<ReviewDoc>(
 // 1 review por usuário por jogo
 reviewSchema.index({ game: 1, author: 1 }, { unique: true });
 
-export const Review = model<HydratedDocument<ReviewDoc>>('Review', reviewSchema);
+export const Review = model<ReviewDoc>('Review', reviewSchema);
 
-export type ReviewDocDocument = HydratedDocument<ReviewDoc>;
+
+export type ReviewDocument = HydratedDocument<ReviewDoc>;

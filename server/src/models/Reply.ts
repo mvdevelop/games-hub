@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface ReplyDoc {
   _id: Types.ObjectId;
@@ -31,6 +31,7 @@ const replySchema = new Schema<ReplyDoc>(
   { timestamps: true },
 );
 
-export const Reply = model<HydratedDocument<ReplyDoc>>('Reply', replySchema);
+export const Reply = model<ReplyDoc>('Reply', replySchema);
 
-export type ReplyDocDocument = HydratedDocument<ReplyDoc>;
+
+export type ReplyDocument = HydratedDocument<ReplyDoc>;

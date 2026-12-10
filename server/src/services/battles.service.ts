@@ -12,7 +12,8 @@ import {
 import { generateRoomCode } from '../utils/slug.js';
 import { badRequest, conflict, notFound } from '../utils/apiError.js';
 import { recordBattleResult } from './users.service.js';
-import type { BattleRoomDoc } from '../models/BattleRoom.js';
+import type { BattleRoomDocument } from '../models/BattleRoom.js';
+import type { QuizQuestionDocument } from '../models/QuizQuestion.js';
 
 export type PlayerSlot = 'host' | 'challenger';
 
@@ -47,13 +48,15 @@ export interface RoomPublicState {
     | null;
 }
 
-function slotOf(room: BattleRoomDoc, userId: string): PlayerSlot | null {
+function slotOf(room: BattleRoomDocument, userId: string): PlayerSlot | null {
   if (room.host.toString() === userId) return 'host';
   if (room.challenger?.toString() === userId) return 'challenger';
   return null;
 }
 
-async function loadCurrentQuestion(room: BattleRoomDoc) {
+async function loadCurrentQuestion(
+  room: Pick<BattleRoomDocument, 'currentQuestion'>,
+) {
   if (!room.currentQuestion) return null;
   return (await QuizQuestion.findById(room.currentQuestion).select(
     '+correctIndex',
@@ -65,11 +68,17 @@ async function loadCurrentQuestion(room: BattleRoomDoc) {
   } | null;
 }
 
+type PopulatedPlayer = { _id: Types.ObjectId; username: string };
+type PopulatedRoom = Omit<BattleRoomDocument, 'host' | 'challenger'> & {
+  host: PopulatedPlayer | null;
+  challenger: PopulatedPlayer | null;
+};
+
 export async function buildPublicState(code: string): Promise<RoomPublicState> {
-  const room = await BattleRoom.findOne({ code }).populate(
+  const room = (await BattleRoom.findOne({ code }).populate(
     ['host', 'challenger'],
     'username',
-  );
+  )) as unknown as PopulatedRoom | null;
   if (!room) throw notFound('Sala de batalha não encontrada.');
 
   const question = await loadCurrentQuestion(room);
@@ -118,25 +127,23 @@ export async function buildPublicState(code: string): Promise<RoomPublicState> {
   };
 }
 
-async function pickBattleQuestion(excludeId: string | null): Promise<QuizQuestion> {
+async function pickBattleQuestion(excludeId: string | null): Promise<QuizQuestionDocument> {
   const query: Record<string, unknown> = { battleEligible: true };
   if (excludeId) query._id = { $ne: new Types.ObjectId(excludeId) };
 
   // sorteia entre as menos usadas
   const pool = await QuizQuestion.find(query)
-    .select('question options correctIndex')
     .sort({ usedCount: 1 })
-    .limit(20)
-    .lean();
+    .limit(20);
 
   if (pool.length === 0) {
     throw badRequest('Banco de perguntas de batalha está vazio. Rode o seed.');
   }
   const pick = pool[Math.floor(Math.random() * pool.length)];
-  return pick as unknown as QuizQuestion;
+  return pick;
 }
 
-async function armQuestion(room: BattleRoomDoc): Promise<void> {
+async function armQuestion(room: BattleRoomDocument): Promise<void> {
   const question = await pickBattleQuestion(
     room.currentQuestion ? room.currentQuestion.toString() : null,
   );
@@ -325,22 +332,19 @@ async function markQuestionUsed(questionId: Types.ObjectId | null): Promise<void
  * `loserSlot` é o jogador eliminado (timeout/errada) ou o perdedor.
  */
 async function resolveFinish(
-  room: BattleRoomDoc,
+  room: BattleRoomDocument,
   loserSlot: PlayerSlot,
   reason: 'wrong' | 'timeout' | 'correct-top' | 'left',
 ): Promise<void> {
-  const winnerId =
-    loserSlot === 'host'
-      ? room.challenger
-      : room.host ?? room.challenger;
   const loserId =
     loserSlot === 'host' ? room.host : room.challenger;
+  const winnerId =
+    loserSlot === 'host' ? room.challenger : room.host;
 
-  if (!loserId) {
-    // sala só com host (abandonou) → encerra sem perdedor
+  // sem oponente na sala (só o host, e ele perdeu/abandonou) → encerra sem pontos
+  if (!loserId || !winnerId) {
     room.status = 'finished';
     room.finishReason = reason;
-    room.winner = room.host;
     room.pointsAwarded = 0;
     room.consolationPoints = 0;
     room.finishedAt = new Date();
@@ -427,12 +431,24 @@ export async function findWaitingRoom(): Promise<string | null> {
  * Top N de salas finalizadas + resultado (leaderboard de batalhas).
  */
 export async function battlesLeaderboard(limit = 10) {
-  const rooms = await BattleRoom.find({ status: 'finished' })
+  type LeanPlayer = { _id: string; username: string; points: number; level: number };
+  type LeanRoom = {
+    _id: string;
+    code: string;
+    finishedAt: Date | null;
+    finishReason: string | null;
+    pointsAwarded: number;
+    consolationPoints: number;
+    winner: LeanPlayer | null;
+    loser: LeanPlayer | null;
+  };
+
+  const rooms = (await BattleRoom.find({ status: 'finished' })
     .sort({ finishedAt: -1 })
     .limit(limit)
     .populate('winner', 'username points level')
     .populate('loser', 'username points level')
-    .lean();
+    .lean()) as unknown as LeanRoom[];
 
   return rooms.map((r) => ({
     code: r.code,

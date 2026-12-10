@@ -131,7 +131,7 @@ export async function createReview(
   });
 
   // recalcula média denormalizada
-  const { averageScore, count } = await computeAverage(game._id);
+  const { averageScore, count } = await computeAverage(game._id.toString());
   game.averageScore = averageScore;
   game.reviewsCount = count;
   await game.save();

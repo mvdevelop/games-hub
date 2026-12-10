@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface QuizSessionDoc {
   _id: Types.ObjectId;
@@ -42,6 +42,7 @@ quizSessionSchema.index(
   { unique: true, sparse: true, partialFilterExpression: { dailyDay: { $type: 'string' } } },
 );
 
-export const QuizSession = model<HydratedDocument<QuizSessionDoc>>('QuizSession', quizSessionSchema);
+export const QuizSession = model<QuizSessionDoc>('QuizSession', quizSessionSchema);
 
-export type QuizSessionDocDocument = HydratedDocument<QuizSessionDoc>;
+
+export type QuizSessionDocument = HydratedDocument<QuizSessionDoc>;

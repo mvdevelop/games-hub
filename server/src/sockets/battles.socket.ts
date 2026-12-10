@@ -1,4 +1,5 @@
 import type { Server, Socket } from 'socket.io';
+import type { IncomingMessage } from 'node:http';
 import { verifyAccessToken } from '../utils/jwt.js';
 import {
   buildPublicState,
@@ -64,12 +65,17 @@ function startTimer(io: Server, code: string): void {
  * Registra o namespace `/ws` de batalhas.
  * Handshake: `auth: { token }` (access JWT) na query.
  */
+type AuthedRequest = IncomingMessage & {
+  handshake: { auth?: Record<string, unknown>; query?: Record<string, unknown> };
+  userId?: string;
+};
+
 export function registerBattlesNamespace(io: Server): void {
-  io.engine.use(async (req, next) => {
+  io.engine.use(async (req: AuthedRequest, _res: unknown, next: (err?: Error) => void) => {
     try {
       const token =
         (req.handshake.auth?.token as string | undefined) ??
-        req.handshake.query.token;
+        req.handshake.query?.token;
       if (typeof token !== 'string' || token.length === 0) {
         next(new Error('handshake sem token de acesso'));
         return;

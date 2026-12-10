@@ -7,7 +7,7 @@ import {
   type QuizDifficulty,
 } from '../utils/quizScoring.js';
 import { levelFromXp } from '../utils/battleScoring.js';
-import { notFound } from '../utils/apiError.js';
+import { conflict, notFound } from '../utils/apiError.js';
 
 export interface QuizQuestionView {
   id: string;
@@ -18,14 +18,14 @@ export interface QuizQuestionView {
 }
 
 function toView(q: {
-  _id: unknown;
+  _id: string;
   category: string;
   difficulty: string;
   question: string;
   options: string[];
 }): QuizQuestionView {
   return {
-    id: q._id.toString(),
+    id: q._id,
     category: q.category,
     difficulty: q.difficulty,
     question: q.question,
@@ -52,7 +52,7 @@ export async function startQuiz(input: {
   if (input.battle) query.battleEligible = true;
 
   interface LeanQuestion {
-    _id: unknown;
+    _id: string;
     category: string;
     difficulty: string;
     question: string;
@@ -98,7 +98,7 @@ export async function submitQuiz(
   if (!user) throw notFound('Usuário não encontrado.');
 
   interface LeanQuestion {
-    _id: unknown;
+    _id: string;
     question: string;
     options: string[];
     correctIndex: number;
@@ -113,7 +113,7 @@ export async function submitQuiz(
 
   let correct = 0;
   for (const q of questions) {
-    const choice = input.answers[q._id.toString()];
+    const choice = input.answers[q._id];
     if (choice === q.correctIndex) correct += 1;
   }
 
@@ -166,11 +166,11 @@ export async function submitQuiz(
     streak,
     session: sessionId,
     questions: questions.map((q) => ({
-      id: q._id.toString(),
+      id: q._id,
       question: q.question,
-      explanation: (q.explanation as string) ?? '',
-      correctIndex: q.correctIndex as number,
-      options: q.options as string[],
+      explanation: q.explanation,
+      correctIndex: q.correctIndex,
+      options: q.options,
     })),
   };
 }

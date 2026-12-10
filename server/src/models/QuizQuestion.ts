@@ -1,4 +1,4 @@
-import { Schema, model } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
@@ -48,9 +48,10 @@ const quizQuestionSchema = new Schema<QuizQuestionDoc>(
 // consulta otimizada p/ sorteio
 quizQuestionSchema.index({ category: 1, difficulty: 1, battleEligible: 1 });
 
-export const QuizQuestion = model<HydratedDocument<QuizQuestionDoc>>(
+export const QuizQuestion = model<QuizQuestionDoc>(
   'QuizQuestion',
   quizQuestionSchema,
 );
 
-export type QuizQuestionDocDocument = HydratedDocument<QuizQuestionDoc>;
+
+export type QuizQuestionDocument = HydratedDocument<QuizQuestionDoc>;

@@ -21,14 +21,28 @@ import { ForumCategory } from '../models/ForumCategory.js';
 import { Thread } from '../models/Thread.js';
 import { Reply } from '../models/Reply.js';
 import { QuizQuestion } from '../models/QuizQuestion.js';
+import type { UserDocument } from '../models/User.js';
+import type { GameDocument } from '../models/Game.js';
+import type { Difficulty } from '../models/QuizQuestion.js';
 import { hashPassword } from '../utils/password.js';
 import { slugify } from '../utils/slug.js';
 
 const DEMO_PASSWORD = 'Demo1234!';
 
-async function seedUsers(): Promise<User[]> {
+/** Shape plano de perguntas do seed (evita usar o model como tipo). */
+interface SeedQuestion {
+  category: string;
+  difficulty: Difficulty;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  battleEligible: boolean;
+  explanation?: string;
+}
+
+async function seedUsers(): Promise<UserDocument[]> {
   const hash = await hashPassword(DEMO_PASSWORD);
-  const users: User[] = [];
+  const users: UserDocument[] = [];
 
   const defs = [
     { username: 'admin', displayName: 'Admin Games-Hub', email: 'admin@gameshub.dev', role: 'admin' as const, points: 5000, xp: 5000, level: 11 },
@@ -58,7 +72,7 @@ async function seedUsers(): Promise<User[]> {
   return users;
 }
 
-async function seedNews(users: User[]): Promise<void> {
+async function seedNews(users: UserDocument[]): Promise<void> {
   const author = users[0];
   const items = [
     {
@@ -125,8 +139,8 @@ async function seedNews(users: User[]): Promise<void> {
   console.log('[seed] notícias');
 }
 
-async function seedGames(users: User[]): Promise<Game[]> {
-  const created: Game[] = [];
+async function seedGames(users: UserDocument[]): Promise<GameDocument[]> {
+  const created: GameDocument[] = [];
   const games = [
     {
       title: 'Naruto Ultimate Ninja 1 (PS2)',
@@ -137,6 +151,21 @@ async function seedGames(users: User[]): Promise<Game[]> {
         '## A história\n\nO modo história recria os arcos da Parte 1 do anime: da Academia Ninja até a invasão de Konoha e o Vale do Fim.',
       posterUrl: '/games-content/naruto/nun01-ps2/nun-001.jpg',
       coverUrl: '/games-content/naruto/nun01-ps2/nun-002.jpg',
+      genres: ['luta', 'baseado em anime', 'narrativo'],
+      platforms: ['ps4'],
+      releaseDate: '2005-06-01',
+      developer: 'CyberConnect2',
+      publisher: 'Bandai',
+    },
+    {
+      title: 'Naruto Ultimate Ninja 2 (PS2)',
+      slug: 'naruto-ultimate-ninja-2-ps2',
+      description:
+        'Sequência do fighter de 2004 da CyberConnect2, cobrindo Exame Chunin, Invasão de Konoha e Busca por Tsunade.',
+      story:
+        '## A história\n\nO modo história recria os arcos do Exame Chunin até o Vale do Fim, da Parte 1 do anime Naruto.',
+      posterUrl: '/games-content/naruto/nun02-ps2/nun02-001.jpg',
+      coverUrl: '/games-content/naruto/nun02-ps2/nun02-002.jpg',
       genres: ['luta', 'baseado em anime', 'narrativo'],
       platforms: ['ps4'],
       releaseDate: '2005-06-01',
@@ -194,10 +223,10 @@ async function seedGames(users: User[]): Promise<Game[]> {
     created.push(await Game.create(g));
   }
   console.log(`[seed] ${created.length} jogos no total`);
-  return created;
 
   // Reviews demo
   const nun01 = await Game.findOne({ slug: 'naruto-ultimate-ninja-1-ps2' });
+  const nun02 = await Game.findOne({ slug: 'naruto-ultimate-ninja-2-ps2' });
   const er = await Game.findOne({ slug: 'elden-ring' });
   if (nun01 && !await Review.countDocuments({ game: nun01._id, author: users[1]._id })) {
     await Review.create({
@@ -207,6 +236,16 @@ async function seedGames(users: User[]): Promise<Game[]> {
       text: 'Clássico dos fighters de anime. O roster e os Awakening são o charme.',
       pros: ['Roster completo', 'Story fiel ao anime'],
       cons: ['Gráficos datados'],
+    });
+  }
+  if (nun02 && !await Review.countDocuments({ game: nun02._id, author: users[1]._id })) {
+    await Review.create({
+      game: nun02._id,
+      author: users[1]._id,
+      rating: 8,
+      text: 'Mais personagens e arcos que o 1. Perfeito pra fãs do Exame Chunin.',
+      pros: ['Roster ampliado', 'Story fiel ao anime'],
+      cons: ['Mesma engine'],
     });
   }
   if (er && !await Review.countDocuments({ game: er._id, author: users[2]._id })) {
@@ -219,9 +258,10 @@ async function seedGames(users: User[]): Promise<Game[]> {
       cons: ['Câmera às vezes'],
     });
   }
+  return created;
 }
 
-async function seedWalkthroughs(users: User[], games: Game[]): Promise<void> {
+async function seedWalkthroughs(users: UserDocument[], games: GameDocument[]): Promise<void> {
   const nun01 = games.find((g) => g.slug === 'naruto-ultimate-ninja-1-ps2');
   if (nun01) {
     const slug = 'detonado-naruto-ultimate-ninja-1-ps2';
@@ -245,6 +285,34 @@ async function seedWalkthroughs(users: User[], games: Game[]): Promise<void> {
         slug,
         body,
         game: nun01._id,
+        author: users[0]._id,
+        tags: ['naruto', 'ps2', 'fighter'],
+      });
+    }
+  }
+
+  const nun02 = games.find((g) => g.slug === 'naruto-ultimate-ninja-2-ps2');
+  if (nun02) {
+    const slug = 'detonado-naruto-ultimate-ninja-2-ps2';
+    const exists = await Walkthrough.findOne({ slug });
+    if (!exists) {
+      let body = '# Detonado NUN 02 PS2\n\nConteúdo em breve.';
+      try {
+        const fs = await import('node:fs');
+        const path = await import('node:path');
+        const md = fs.readFileSync(
+          path.resolve(process.cwd(), '../../public/games-content/naruto/nun02-ps2/walkthrough.md'),
+          'utf8',
+        );
+        body = md;
+      } catch {
+        /* usa fallback */
+      }
+      await Walkthrough.create({
+        title: 'Detonado Completo: Naruto Ultimate Ninja 2 (PS2)',
+        slug,
+        body,
+        game: nun02._id,
         author: users[0]._id,
         tags: ['naruto', 'ps2', 'fighter'],
       });
@@ -305,7 +373,7 @@ async function seedWalkthroughs(users: User[], games: Game[]): Promise<void> {
   console.log('[seed] detonados');
 }
 
-async function seedForum(users: User[]): Promise<void> {
+async function seedForum(users: UserDocument[]): Promise<void> {
   const categories = [
     { name: 'Geral', slug: 'geral', description: 'Discussões livres da comunidade.' },
     { name: 'Esports', slug: 'esports', description: 'Palmeiras e análises de campeonatos.' },
@@ -348,7 +416,7 @@ async function seedForum(users: User[]): Promise<void> {
 }
 
 async function seedQuizBank(): Promise<void> {
-  const questions: Omit<QuizQuestion, 'createdAt' | 'updatedAt'>[] = [
+  const questions: SeedQuestion[] = [
     // --- GERAL (easy/medium/hard) ---
     { category: 'geral', difficulty: 'easy', question: 'Qual empresa criou o Minecraft?', options: ['Mojang', 'Valve', 'Riot', 'Supergiant'], correctIndex: 0, battleEligible: false },
     { category: 'geral', difficulty: 'easy', question: 'Quantos jogadores compõem um time no Valorant?', options: ['4', '5', '6', '7'], correctIndex: 1, battleEligible: false },
@@ -398,7 +466,7 @@ async function seedQuizBank(): Promise<void> {
   console.log(`[seed] ${questions.length} perguntas de quiz`);
 
   // 60 perguntas battleEligible (as mais fáceis de cada categoria)
-  const battleQs: Omit<QuizQuestion, 'createdAt' | 'updatedAt'>[] = [
+  const battleQs: SeedQuestion[] = [
     { category: 'geral', difficulty: 'easy', question: 'Qual console tem o PlayStation como nome?', options: ['Sony', 'Sega', 'Nintendo', 'Atari'], correctIndex: 0, battleEligible: true },
     { category: 'geral', difficulty: 'easy', question: 'Qual a cor do chakra de Naruto?', options: ['Laranja', 'Azul', 'Roxo', 'Verde'], correctIndex: 0, battleEligible: true },
     { category: 'geral', difficulty: 'easy', question: 'Qual é o boss final do Pac-Man?', options: ['Nenhum', 'Ghost', 'Pac', 'Munch'], correctIndex: 0, battleEligible: true },

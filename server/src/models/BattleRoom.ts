@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export type BattleStatus = 'waiting' | 'live' | 'finished';
 
@@ -82,6 +82,7 @@ const battleRoomSchema = new Schema<BattleRoomDoc>(
   { timestamps: true },
 );
 
-export const BattleRoom = model<HydratedDocument<BattleRoomDoc>>('BattleRoom', battleRoomSchema);
+export const BattleRoom = model<BattleRoomDoc>('BattleRoom', battleRoomSchema);
 
-export type BattleRoomDocDocument = HydratedDocument<BattleRoomDoc>;
+
+export type BattleRoomDocument = HydratedDocument<BattleRoomDoc>;

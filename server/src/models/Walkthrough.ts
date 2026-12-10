@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model, Types, HydratedDocument } from 'mongoose';
 
 export interface WalkthroughDoc {
   _id: Types.ObjectId;
@@ -35,6 +35,7 @@ const walkthroughSchema = new Schema<WalkthroughDoc>(
   { timestamps: true },
 );
 
-export const Walkthrough = model<HydratedDocument<WalkthroughDoc>>('Walkthrough', walkthroughSchema);
+export const Walkthrough = model<WalkthroughDoc>('Walkthrough', walkthroughSchema);
 
-export type WalkthroughDocDocument = HydratedDocument<WalkthroughDoc>;
+
+export type WalkthroughDocument = HydratedDocument<WalkthroughDoc>;
