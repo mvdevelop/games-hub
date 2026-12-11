@@ -18,7 +18,7 @@ function ProfileInner() {
     <div className="fade-in mx-auto max-w-3xl">
       <div className="mb-8 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-pink-600 to-cyan-500 text-2xl font-bold text-white">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-2xl font-bold text-white">
             {user.displayName.charAt(0).toUpperCase()}
           </div>
           <div>
@@ -41,7 +41,7 @@ function ProfileInner() {
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-center">
-              <div className="mb-2 flex justify-center text-pink-400">{s.icon}</div>
+              <div className="mb-2 flex justify-center text-blue-400">{s.icon}</div>
               <p className="text-xl font-bold text-white">{s.value}</p>
               <p className="text-xs text-zinc-400">{s.label}</p>
             </div>
@@ -52,7 +52,7 @@ function ProfileInner() {
       <div className="flex justify-center gap-3">
         <Link
           to="/quiz"
-          className="rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Ganhar mais XP
         </Link>

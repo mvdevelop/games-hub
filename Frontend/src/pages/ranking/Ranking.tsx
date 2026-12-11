@@ -148,7 +148,7 @@ export default function Ranking() {
                 <td className="px-4 py-3 font-bold text-zinc-400">{rank}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-pink-600 to-cyan-500 text-sm font-bold text-white">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-sm font-bold text-white">
                       {u.displayName.charAt(0).toUpperCase()}
                     </span>
                     <div>

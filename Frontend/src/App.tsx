@@ -23,11 +23,11 @@ const Home = () => (
     {/* Hero */}
     <section className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 to-zinc-950 px-8 py-16">
       <div className="max-w-2xl">
-        <span className="mb-4 inline-block rounded-full border border-pink-500/40 bg-zinc-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-pink-400">
+        <span className="mb-4 inline-block rounded-full border border-blue-500/40 bg-zinc-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-blue-400">
           O hub do mundo dos games
         </span>
         <h1 className="text-4xl font-bold text-white md:text-5xl">
-          <span className="bg-gradient-to-r from-pink-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
             Games-Hub
           </span>
         </h1>
@@ -38,7 +38,7 @@ const Home = () => (
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             to="/detonados"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-3 font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-3 font-semibold text-white transition-opacity hover:opacity-90"
           >
             <GiFire size={18} />
             Ver detonados
@@ -69,10 +69,10 @@ const Home = () => (
           <Link
             key={m.title}
             to={m.to}
-            className="group rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-pink-500/50"
+            className="group rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/50"
           >
             <div className="mb-3 flex items-center gap-3">
-              <span className="text-pink-400 transition-transform group-hover:scale-110">{m.icon}</span>
+              <span className="text-blue-400 transition-transform group-hover:scale-110">{m.icon}</span>
               <h3 className="font-semibold text-white">{m.title}</h3>
               {'soon' in m && m.soon && (
                 <span className="ml-auto rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500">
@@ -94,7 +94,7 @@ const ComingSoon = ({ title }: { title: string }) => (
     <p className="mt-2 text-zinc-400">Módulo em construção — em breve por aqui.</p>
     <Link
       to="/"
-      className="mt-6 inline-block text-sm text-pink-400 underline-offset-4 hover:underline"
+      className="mt-6 inline-block text-sm text-blue-400 underline-offset-4 hover:underline"
     >
       Voltar para o início
     </Link>
@@ -144,7 +144,7 @@ function App() {
                 <div className="text-center py-20">
                   <h2 className="text-3xl font-bold text-white mb-4">404</h2>
                   <p className="text-zinc-400 mb-6">Página não encontrada.</p>
-                  <Link to="/" className="text-pink-400 hover:text-pink-300">
+                  <Link to="/" className="text-blue-400 hover:text-blue-300">
                     Voltar para a página inicial
                   </Link>
                 </div>

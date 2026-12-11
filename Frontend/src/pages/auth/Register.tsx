@@ -42,7 +42,7 @@ export default function Register() {
   };
 
   const field =
-    'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-pink-500';
+    'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-blue-500';
 
   return (
     <div className="fade-in mx-auto max-w-md">
@@ -124,7 +124,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 py-2.5 font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? 'Criando conta...' : 'Registrar'}
           </button>
@@ -132,7 +132,7 @@ export default function Register() {
 
         <p className="mt-5 text-center text-sm text-zinc-400">
           Já tem conta?{' '}
-          <Link to="/login" className="text-pink-400 underline-offset-4 hover:underline">
+          <Link to="/login" className="text-blue-400 underline-offset-4 hover:underline">
             Entrar
           </Link>
         </p>

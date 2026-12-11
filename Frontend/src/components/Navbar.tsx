@@ -48,14 +48,14 @@ const Navbar: React.FC = () => {
       <button
         type="button"
         onClick={() => setUserMenuOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm transition-colors hover:border-pink-500/60"
+        className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm transition-colors hover:border-blue-500/60"
         aria-haspopup="menu"
         aria-expanded={userMenuOpen}
         aria-label={`Menu do usuário ${user.displayName}`}
       >
         <GiCrown size={16} className="text-yellow-400" />
         <span className="max-w-24 truncate text-zinc-200">{user.displayName}</span>
-        <span className="rounded-full bg-pink-600/30 px-2 py-0.5 text-xs font-semibold text-pink-300">
+        <span className="rounded-full bg-blue-600/30 px-2 py-0.5 text-xs font-semibold text-blue-300">
           {user.points.toLocaleString()} pts
         </span>
       </button>
@@ -100,7 +100,7 @@ const Navbar: React.FC = () => {
       </Link>
       <Link
         to="/register"
-        className="rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-3 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-3 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
       >
         Registrar
       </Link>
@@ -113,10 +113,10 @@ const Navbar: React.FC = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2" aria-label="Games-Hub — Início">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500">
               <GiGamepad className="text-white" size={24} />
             </div>
-            <span className="bg-gradient-to-r from-pink-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
               Games-Hub
             </span>
           </Link>
@@ -144,7 +144,7 @@ const Navbar: React.FC = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar..."
                 aria-label="Buscar"
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2 pl-9 pr-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2 pl-9 pr-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <FaMagnifyingGlass className="absolute left-2.5 top-2 text-zinc-400" size={14} />
             </form>
@@ -184,12 +184,12 @@ const Navbar: React.FC = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar..."
                 aria-label="Buscar"
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 py-2 pl-9 pr-3 text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 py-2 pl-9 pr-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <FaMagnifyingGlass className="absolute left-3 top-2 text-zinc-400" size={14} />
               <button
                 type="submit"
-                className="mt-2 w-full rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 py-2 text-sm font-semibold text-white"
+                className="mt-2 w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2 text-sm font-semibold text-white"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Buscar

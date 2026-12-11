@@ -40,7 +40,7 @@ export default function WalkthroughDetail() {
     return (
       <div className="flex items-center justify-center py-24">
         <div
-          className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-pink-500"
+          className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-blue-500"
           role="status"
           aria-label="Carregando detonado"
         />
@@ -92,7 +92,7 @@ export default function WalkthroughDetail() {
             {item.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-pink-500/40 bg-zinc-950/80 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide text-pink-300"
+                className="rounded-full border border-blue-500/40 bg-zinc-950/80 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide text-blue-300"
               >
                 {tag}
               </span>
@@ -103,7 +103,7 @@ export default function WalkthroughDetail() {
 
           <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-zinc-400">
             <span className="inline-flex items-center gap-1.5">
-              <GiFire size={16} className="text-pink-400" /> {item.game}
+              <GiFire size={16} className="text-blue-400" /> {item.game}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <GiWorld size={16} className="text-cyan-400" /> {item.views.toLocaleString()} visitas
@@ -118,7 +118,7 @@ export default function WalkthroughDetail() {
               href={assetUrl(item.assets.pdf)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
             >
               <GiScrollUnfurled size={16} />
               Baixar PDF
@@ -149,7 +149,7 @@ export default function WalkthroughDetail() {
                   <li key={`${entry.level}-${entry.id}`}>
                     <a
                       href={`#${entry.id}`}
-                      className={`block rounded px-2 py-1 transition-colors hover:bg-zinc-800 hover:text-pink-400 ${
+                      className={`block rounded px-2 py-1 transition-colors hover:bg-zinc-800 hover:text-blue-400 ${
                         entry.level === 3 ? 'ml-3 text-zinc-500' : 'text-zinc-300'
                       }`}
                     >

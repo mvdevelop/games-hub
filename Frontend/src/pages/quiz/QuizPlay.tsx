@@ -198,7 +198,7 @@ export default function QuizPlay() {
         {src === 'local' && (
           <p className="mt-1 text-xs text-zinc-500">(modo offline — XP não registrado)</p>
         )}
-        <div className="mt-6 text-2xl font-bold text-pink-400">+{result.xp} XP</div>
+        <div className="mt-6 text-2xl font-bold text-blue-400">+{result.xp} XP</div>
 
         {/* revisão das perguntas (gabarito chega no submit/API ou banco local) */}
         {result.questions.length > 0 && (
@@ -219,7 +219,7 @@ export default function QuizPlay() {
           <button
             type="button"
             onClick={() => window.location.assign('/quiz')}
-            className="rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+            className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
           >
             Jogar de novo
           </button>
@@ -238,7 +238,7 @@ export default function QuizPlay() {
   if (loading || !questions || questions.length === 0) {
     return (
       <div className="flex items-center justify-center py-24" role="status" aria-label="Carregando quiz">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-pink-500" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-blue-500" />
       </div>
     );
   }
@@ -266,7 +266,7 @@ export default function QuizPlay() {
           aria-label="Progresso do quiz"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-pink-500 to-cyan-400 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
             style={{ width: `${((idx + 1) / questions.length) * 100}%` }}
           />
         </div>
@@ -290,7 +290,7 @@ export default function QuizPlay() {
       <div className="grid gap-3">
         {question.options.map((opt, i) => {
           let cls =
-            'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-pink-500/50';
+            'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-blue-500/50';
           if (revealed) {
             if (question.correctIndex >= 0 && i === question.correctIndex) {
               cls = 'border-emerald-500 bg-emerald-900/40 text-emerald-200';
@@ -306,7 +306,7 @@ export default function QuizPlay() {
               type="button"
               disabled={revealed}
               onClick={() => reveal(i)}
-              className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500 disabled:cursor-not-allowed ${cls}`}
+              className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed ${cls}`}
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-sm font-bold">
                 {String.fromCharCode(65 + i)}

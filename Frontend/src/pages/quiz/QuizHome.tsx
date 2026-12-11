@@ -66,7 +66,7 @@ export default function QuizHome() {
     <div className="fade-in">
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-white">
-          <span className="bg-gradient-to-r from-pink-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
             Quiz
           </span>
         </h1>
@@ -92,7 +92,7 @@ export default function QuizHome() {
                   onClick={() => setCategory(cat)}
                   className={`rounded-full px-4 py-1.5 text-sm capitalize transition-colors ${
                     category === cat
-                      ? 'bg-gradient-to-r from-pink-600 to-cyan-500 text-white'
+                      ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white'
                       : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800'
                   }`}
                 >
@@ -112,7 +112,7 @@ export default function QuizHome() {
                   onClick={() => setDifficulty(d.id)}
                   className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
                     difficulty === d.id
-                      ? 'bg-gradient-to-r from-pink-600 to-cyan-500 text-white'
+                      ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white'
                       : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800'
                   }`}
                 >
@@ -126,7 +126,7 @@ export default function QuizHome() {
             <button
               type="button"
               onClick={() => start('api')}
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
             >
               <GiFire size={16} />
               Iniciar via servidor
@@ -152,7 +152,7 @@ export default function QuizHome() {
             <div className="space-y-3">
               <p className="text-sm text-zinc-400">
                 10 perguntas por dia com XP em dobro.{' '}
-                <Link to="/login" className="text-pink-400 hover:underline">
+                <Link to="/login" className="text-blue-400 hover:underline">
                   Entre
                 </Link>{' '}
                 para liberar.
@@ -169,7 +169,7 @@ export default function QuizHome() {
                 <button
                   type="button"
                   onClick={() => start(dailyStatus.via === 'api' ? 'api' : 'local')}
-                  className="w-full rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                  className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
                 >
                   Jogar desafio de hoje
                 </button>

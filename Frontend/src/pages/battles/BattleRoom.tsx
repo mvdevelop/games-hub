@@ -450,7 +450,7 @@ export default function BattleRoom() {
               </>
             ) : (
               <>
-                <GiDuel className="mr-2 inline text-pink-400" size={22} />
+                <GiDuel className="mr-2 inline text-blue-400" size={22} />
                 Sala {code.toUpperCase()}
               </>
             )}
@@ -501,7 +501,7 @@ export default function BattleRoom() {
                       key={i}
                       className={`flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors ${
                         active
-                          ? 'border-pink-500 bg-pink-500/10 text-pink-300'
+                          ? 'border-blue-500 bg-blue-500/10 text-blue-300'
                           : passed
                             ? 'border-zinc-800 bg-zinc-900 text-emerald-400'
                             : 'border-zinc-800 bg-zinc-950 text-zinc-500'
@@ -538,7 +538,7 @@ export default function BattleRoom() {
                     .then(() => toast.success('Código copiado!'))
                     .catch(() => {});
                 }}
-                className="mt-5 rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                className="mt-5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Copiar código
               </button>
@@ -572,8 +572,8 @@ export default function BattleRoom() {
                     hiddenOpt ||
                     (state.isCpu && local.currentTurn !== 'you');
                   let cls =
-                    'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-pink-500/60';
-                  if (selected === i) cls = 'border-pink-500 bg-pink-500/10 text-white';
+                    'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-blue-500/60';
+                  if (selected === i) cls = 'border-blue-500 bg-blue-500/10 text-white';
                   if (hiddenOpt) {
                     cls = 'border-zinc-900 bg-zinc-950 text-zinc-700 line-through';
                   }
@@ -665,7 +665,7 @@ export default function BattleRoom() {
                       setLocal(initialLocal);
                       startCpu();
                     }}
-                    className="rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                    className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
                   >
                     Revanche
                   </button>
@@ -673,7 +673,7 @@ export default function BattleRoom() {
                   <button
                     type="button"
                     onClick={() => void battlesApi.createRoom().then((c) => navigate(`/battles/room/${c}`))}
-                    className="rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                    className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
                   >
                     Nova sala
                   </button>

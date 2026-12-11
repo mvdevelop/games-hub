@@ -7,7 +7,7 @@ import type { Walkthrough } from '../../types';
 
 function WalkthroughCard({ item }: { item: Walkthrough }) {
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70 transition-all duration-200 hover:-translate-y-1 hover:border-pink-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.45)]">
+    <article className="group relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-[0_20px_40px_rgba(0,0,0,0.45)]">
       <div className="relative aspect-[16/9] overflow-hidden">
         <img
           src={assetUrl(item.assets.cover)}
@@ -23,7 +23,7 @@ function WalkthroughCard({ item }: { item: Walkthrough }) {
           {item.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-pink-500/40 bg-zinc-950/70 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide text-pink-300"
+              className="rounded-full border border-blue-500/40 bg-zinc-950/70 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide text-blue-300"
             >
               {tag}
             </span>
@@ -35,7 +35,7 @@ function WalkthroughCard({ item }: { item: Walkthrough }) {
         <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-cyan-400">
           {item.game}
         </p>
-        <h3 className="mb-2 text-lg font-bold text-white transition-colors group-hover:text-pink-400">
+        <h3 className="mb-2 text-lg font-bold text-white transition-colors group-hover:text-blue-400">
           {item.title}
         </h3>
         <p className="mb-4 line-clamp-2 text-sm text-zinc-400">{item.description}</p>
@@ -43,7 +43,7 @@ function WalkthroughCard({ item }: { item: Walkthrough }) {
         <div className="flex items-center justify-between">
           <Link
             to={`/detonados/${item.slug}`}
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-pink-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
           >
             <GiFire size={16} />
             Abrir guia
@@ -99,7 +99,7 @@ export default function WalkthroughsList() {
     <div className="fade-in">
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-white">
-          <span className="bg-gradient-to-r from-pink-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
             Detonados
           </span>
         </h1>
@@ -118,7 +118,7 @@ export default function WalkthroughsList() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar detonados..."
           aria-label="Buscar detonados"
-          className="w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-pink-500"
+          className="w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2.5 pl-10 pr-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <GiCompass className="absolute left-3 top-2.5 text-zinc-500" size={18} />
       </div>
@@ -126,7 +126,7 @@ export default function WalkthroughsList() {
       {loading ? (
         <div className="flex items-center justify-center py-24">
           <div
-            className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-pink-500"
+            className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-blue-500"
             role="status"
             aria-label="Carregando detonados"
           />

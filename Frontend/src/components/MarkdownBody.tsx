@@ -85,7 +85,7 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
             checked={isChecked}
             onChange={() => toggle(idx)}
             aria-label={`Marcar item ${idx + 1} da checklist`}
-            className="h-5 w-5 cursor-pointer accent-pink-500"
+            className="h-5 w-5 cursor-pointer accent-blue-500"
           />
         </label>
       );
@@ -132,7 +132,7 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
 
   return (
     <div>
-      <div className="prose prose-invert prose-lg max-w-none prose-p:leading-relaxed prose-blockquote:border-pink-500/50 prose-blockquote:text-zinc-400 prose-strong:text-zinc-100">
+      <div className="prose prose-invert prose-lg max-w-none prose-p:leading-relaxed prose-blockquote:border-blue-500/50 prose-blockquote:text-zinc-400 prose-strong:text-zinc-100">
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
           {source}
         </ReactMarkdown>
@@ -152,7 +152,7 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-pink-500 to-cyan-400 transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
               style={{ width: `${progress}%` }}
               role="progressbar"
               aria-valuenow={Math.round(progress)}
