@@ -69,7 +69,7 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
         src={assetUrl(typeof src === 'string' ? src : '')}
         alt={alt ?? ''}
         loading="lazy"
-        className="my-4 w-full rounded-xl border border-zinc-800"
+        className="my-4 w-full rounded-xl border border-zinc-300 dark:border-zinc-800"
         {...props}
       />
     ),
@@ -93,7 +93,7 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
     li: ({ className, children, ...props }) => {
       if (typeof className === 'string' && className.includes('task-list-item')) {
         return (
-          <li className="flex items-start gap-3 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2">
+          <li className="flex items-start gap-3 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 px-3 py-2">
             {children}
           </li>
         );
@@ -105,24 +105,24 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
       );
     },
     table: ({ children, ...props }) => (
-      <div className="my-4 overflow-x-auto rounded-lg border border-zinc-800">
+      <div className="my-4 overflow-x-auto rounded-lg border border-zinc-300 dark:border-zinc-800">
         <table className="min-w-full text-sm" {...props}>
           {children}
         </table>
       </div>
     ),
     th: ({ children, ...props }) => (
-      <th className="bg-zinc-900 px-4 py-2.5 text-left font-semibold text-zinc-200" {...props}>
+      <th className="bg-white dark:bg-zinc-900 px-4 py-2.5 text-left font-semibold text-zinc-800 dark:text-zinc-200" {...props}>
         {children}
       </th>
     ),
     td: ({ children, ...props }) => (
-      <td className="px-4 py-2.5 align-top text-zinc-300" {...props}>
+      <td className="px-4 py-2.5 align-top text-zinc-700 dark:text-zinc-300" {...props}>
         {children}
       </td>
     ),
     tr: ({ children, ...props }) => (
-      <tr className="border-b border-zinc-800/60 last:border-0" {...props}>
+      <tr className="border-b border-zinc-300/60 dark:border-zinc-800/60 last:border-0" {...props}>
         {children}
       </tr>
     ),
@@ -140,17 +140,17 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
 
       {checklist.length > 0 && (
         <div
-          className="mt-10 rounded-xl border border-zinc-800 bg-zinc-900/60 p-6"
+          className="mt-10 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-6"
           role="status"
           aria-live="polite"
         >
           <div className="mb-3 flex items-center justify-between">
-            <h4 className="text-lg font-semibold text-white">Progresso da checklist 100%</h4>
-            <span className="text-sm text-zinc-400">
+            <h4 className="text-lg font-semibold text-zinc-900 dark:text-white">Progresso da checklist 100%</h4>
+            <span className="text-sm text-zinc-600 dark:text-zinc-400">
               {done} de {checklist.length} concluídos
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
             <div
               className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -164,7 +164,7 @@ export default function MarkdownBody({ source, storageKey }: MarkdownBodyProps) 
           <button
             type="button"
             onClick={reset}
-            className="mt-4 text-sm text-zinc-400 underline-offset-4 hover:text-white hover:underline"
+            className="mt-4 text-sm text-zinc-600 dark:text-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-white hover:underline"
             aria-label="Reiniciar progresso da checklist"
           >
             Reiniciar progresso

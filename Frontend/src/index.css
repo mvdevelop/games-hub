@@ -1,21 +1,45 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Estilos personalizados */
+/* Dark theme é class-based (toggle na navbar); em v4 o default é media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * Tokens de tema (light / dark)
+ * O tema base é "dark" (estilo original); o light é aplicado via .light
+ * (equivalente: .dark presente = dark, ausente = light).
+ * ========================================================================= */
 :root {
-  --primary-color: #1a1a2e;
-  --secondary-color: #16213e;
-  --accent-color: #0f3460;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
+  color-scheme: light;
+  --app-bg: #f4f4f6;
+  --app-bg-deep: #ffffff;
+  --app-text: #18181b;
+  --panel-bg: #ffffff;
+  --panel-border: #d4d4d8;
+  --scroll-track: #e4e4e7;
+  --scroll-thumb: #0284c7;
+  --scroll-thumb-hover: #06b6d4;
+}
+
+.dark {
+  color-scheme: dark;
+  --app-bg: #0f0f1a;
+  --app-bg-deep: #09090b;
+  --app-text: #ffffff;
+  --panel-bg: #18181b;
+  --panel-border: #27272a;
+  --scroll-track: #1a1a2e;
+  --scroll-thumb: #0f3460;
+  --scroll-thumb-hover: #38bdf8;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #0f0f1a;
-  color: white;
+  background-color: var(--app-bg);
+  color: var(--app-text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Suaviza o scroll ao navegar pela TOC */
@@ -34,22 +58,22 @@ html {
   }
 }
 
-/* Scrollbar personalizada */
+/* Scrollbar personalizada (segue o tema) */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a2e;
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0f3460;
+  background: var(--scroll-thumb);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e94560;
+  background: var(--scroll-thumb-hover);
 }
 
 /* Animações */
@@ -81,4 +105,26 @@ html {
 /* Animation utilities for Tailwind */
 .animate-fade-in {
   animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================================================
+ * PWA / offline
+ * Banner discreto quando a rede cai (Workbox injeta o service worker).
+ * ========================================================================= */
+.offline-banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--app-text);
+  font-size: 0.875rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }

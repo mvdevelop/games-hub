@@ -434,7 +434,7 @@ export default function BattleRoom() {
     <div className="fade-in">
       <Link
         to="/battles"
-        className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-white"
       >
         <GiReturnArrow size={16} />
         Voltar ao lobby
@@ -442,7 +442,7 @@ export default function BattleRoom() {
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">
             {state.isCpu ? (
               <>
                 <GiRobotGolem size={22} className="mr-2 inline text-cyan-400" />
@@ -455,7 +455,7 @@ export default function BattleRoom() {
               </>
             )}
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
             {state.phase === 'waiting' && 'Aguardando oponente entrar na sala...'}
             {state.phase === 'live' &&
               (state.yourTurn
@@ -466,7 +466,7 @@ export default function BattleRoom() {
             {state.phase === 'finished' && 'Partida encerrada.'}
           </p>
         </div>
-        <span className="rounded-full bg-zinc-800 px-4 py-1.5 text-sm font-semibold text-cyan-300">
+        <span className="rounded-full bg-zinc-200 dark:bg-zinc-800 px-4 py-1.5 text-sm font-semibold text-cyan-300">
           {LADDER[state.ladderIndex] ? formatPrize(LADDER[state.ladderIndex]) : ''}
         </span>
       </div>
@@ -503,8 +503,8 @@ export default function BattleRoom() {
                         active
                           ? 'border-blue-500 bg-blue-500/10 text-blue-300'
                           : passed
-                            ? 'border-zinc-800 bg-zinc-900 text-emerald-400'
-                            : 'border-zinc-800 bg-zinc-950 text-zinc-500'
+                            ? 'border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-emerald-400'
+                            : 'border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-500 dark:text-zinc-500'
                       } ${i === CHECKPOINT_INDEX ? 'border-yellow-500/60' : ''}`}
                     >
                       <span className="font-mono">{formatPrize(prize)}</span>
@@ -522,10 +522,10 @@ export default function BattleRoom() {
         {/* Mesa de jogo */}
         <section>
           {state.phase === 'waiting' && !state.isCpu && (
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-10 text-center">
-              <p className="text-lg text-zinc-300">
+            <div className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-10 text-center">
+              <p className="text-lg text-zinc-700 dark:text-zinc-300">
                 Compartilhe o código{' '}
-                <span className="rounded-lg bg-zinc-950 px-3 py-1 font-mono text-xl text-cyan-300">
+                <span className="rounded-lg bg-zinc-50 dark:bg-zinc-950 px-3 py-1 font-mono text-xl text-cyan-300">
                   {code.toUpperCase()}
                 </span>{' '}
                 com o seu oponente.
@@ -538,7 +538,7 @@ export default function BattleRoom() {
                     .then(() => toast.success('Código copiado!'))
                     .catch(() => {});
                 }}
-                className="mt-5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                className="mt-5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
               >
                 Copiar código
               </button>
@@ -546,7 +546,7 @@ export default function BattleRoom() {
           )}
 
           {state.phase === 'live' && state.question && (
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
+            <div className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-6">
               <div className="mb-4 flex items-center justify-between">
                 <div
                   role="timer"
@@ -557,12 +557,12 @@ export default function BattleRoom() {
                 >
                   {countdown}
                 </div>
-                <span className="text-sm text-zinc-400">
+                <span className="text-sm text-zinc-600 dark:text-zinc-400">
                   Degrau {state.ladderIndex + 1} de {LADDER.length}
                 </span>
               </div>
 
-              <p className="mb-4 text-xl font-semibold text-white">{state.question.text}</p>
+              <p className="mb-4 text-xl font-semibold text-zinc-900 dark:text-white">{state.question.text}</p>
 
               <div className="grid gap-3">
                 {state.question.options.map((opt, i) => {
@@ -572,10 +572,10 @@ export default function BattleRoom() {
                     hiddenOpt ||
                     (state.isCpu && local.currentTurn !== 'you');
                   let cls =
-                    'border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-blue-500/60';
-                  if (selected === i) cls = 'border-blue-500 bg-blue-500/10 text-white';
+                    'border-zinc-400 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 hover:border-blue-500/60';
+                  if (selected === i) cls = 'border-blue-500 bg-blue-500/10 text-zinc-900 dark:text-white';
                   if (hiddenOpt) {
-                    cls = 'border-zinc-900 bg-zinc-950 text-zinc-700 line-through';
+                    cls = 'border-zinc-300 dark:border-zinc-900 bg-zinc-50 dark:bg-zinc-950 text-zinc-500 dark:text-zinc-700 line-through';
                   }
                   return (
                     <button
@@ -585,7 +585,7 @@ export default function BattleRoom() {
                       onClick={() => void yourAnswer(i)}
                       className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50 ${cls}`}
                     >
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-800 text-sm font-bold">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-200 dark:bg-zinc-800 text-sm font-bold">
                         {String.fromCharCode(65 + i)}
                       </span>
                       <span>{opt}</span>
@@ -600,7 +600,7 @@ export default function BattleRoom() {
                   type="button"
                   onClick={useFifty}
                   disabled={!state.yourTurn || (state.isCpu ? local.fiftyUsed : remote?.fiftyFiftyUsed[remote?.currentTurn ?? 'host'])}
-                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-semibold text-zinc-200 transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <GiFlashGrenade size={16} className="text-cyan-400" />
                   50:50
@@ -609,7 +609,7 @@ export default function BattleRoom() {
                   type="button"
                   onClick={useSkip}
                   disabled={!state.yourTurn || (state.isCpu ? local.skipUsed : false)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-semibold text-zinc-200 transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-2 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <GiFire size={16} className="text-yellow-400" />
                   Passar (+1 degrau)
@@ -631,10 +631,10 @@ export default function BattleRoom() {
               ) : (
                 <GiSkullMask size={64} className="mx-auto mb-4 text-red-400" />
               )}
-              <h2 className="text-3xl font-bold text-white">
+              <h2 className="text-3xl font-bold text-zinc-900 dark:text-white">
                 {state.result.winner === 'Você' ? 'Você venceu!' : 'Você perdeu'}
               </h2>
-              <p className="mt-2 text-zinc-400">
+              <p className="mt-2 text-zinc-600 dark:text-zinc-400">
                 {state.result.reason === 'correct-top'
                   ? 'Escada completada até o topo! 🏆'
                   : state.result.reason === 'timeout'
@@ -644,14 +644,14 @@ export default function BattleRoom() {
 
               <div className="mt-6 flex justify-center gap-8">
                 <div>
-                  <p className="text-sm text-zinc-400">Prêmio do vencedor</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Prêmio do vencedor</p>
                   <p className="text-2xl font-bold text-cyan-300">
                     +{state.result.winPoints} pts
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-400">Consolação do perdedor</p>
-                  <p className="text-2xl font-bold text-zinc-300">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Consolação do perdedor</p>
+                  <p className="text-2xl font-bold text-zinc-700 dark:text-zinc-300">
                     +{state.result.lossPoints} pts
                   </p>
                 </div>
@@ -665,7 +665,7 @@ export default function BattleRoom() {
                       setLocal(initialLocal);
                       startCpu();
                     }}
-                    className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                    className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
                   >
                     Revanche
                   </button>
@@ -673,14 +673,14 @@ export default function BattleRoom() {
                   <button
                     type="button"
                     onClick={() => void battlesApi.createRoom().then((c) => navigate(`/battles/room/${c}`))}
-                    className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+                    className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
                   >
                     Nova sala
                   </button>
                 )}
                 <Link
                   to="/ranking"
-                  className="rounded-lg border border-zinc-700 bg-zinc-900 px-5 py-2.5 font-semibold text-zinc-200 transition-colors hover:bg-zinc-800"
+                  className="rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-2.5 font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800"
                 >
                   Ver ranking
                 </Link>

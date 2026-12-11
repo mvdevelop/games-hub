@@ -189,14 +189,14 @@ export default function QuizPlay() {
     return (
       <div className="fade-in mx-auto max-w-xl text-center">
         <GiTrophy size={72} className="mx-auto mb-4 text-yellow-400" />
-        <h1 className="text-3xl font-bold text-white">
+        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
           {result.correct} de {result.total}
         </h1>
-        <p className="mt-2 text-lg text-zinc-400">
+        <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
           {pct >= 80 ? 'Excelente!' : pct >= 50 ? 'Muito bom!' : 'Continue treinando!'}
         </p>
         {src === 'local' && (
-          <p className="mt-1 text-xs text-zinc-500">(modo offline — XP não registrado)</p>
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">(modo offline — XP não registrado)</p>
         )}
         <div className="mt-6 text-2xl font-bold text-blue-400">+{result.xp} XP</div>
 
@@ -204,11 +204,11 @@ export default function QuizPlay() {
         {result.questions.length > 0 && (
           <div className="mt-8 space-y-2 text-left">
             {result.questions.map((q) => (
-              <div key={q.id} className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-3">
-                <p className="text-sm font-semibold text-white">{q.question}</p>
-                <p className="mt-1 text-xs text-zinc-400">
+              <div key={q.id} className="rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-3">
+                <p className="text-sm font-semibold text-zinc-900 dark:text-white">{q.question}</p>
+                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
                   Resposta: {q.options[q.correctIndex] ?? '—'}
-                  {q.explanation && <span className="mt-1 block text-zinc-500">{q.explanation}</span>}
+                  {q.explanation && <span className="mt-1 block text-zinc-500 dark:text-zinc-500">{q.explanation}</span>}
                 </p>
               </div>
             ))}
@@ -219,13 +219,13 @@ export default function QuizPlay() {
           <button
             type="button"
             onClick={() => window.location.assign('/quiz')}
-            className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
+            className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
           >
             Jogar de novo
           </button>
           <Link
             to="/battles"
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-5 py-2.5 font-semibold text-zinc-200 transition-colors hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-2.5 font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800"
           >
             <GiFire size={16} />
             Desafiar alguém
@@ -238,7 +238,7 @@ export default function QuizPlay() {
   if (loading || !questions || questions.length === 0) {
     return (
       <div className="flex items-center justify-center py-24" role="status" aria-label="Carregando quiz">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-blue-500" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-400 dark:border-zinc-700 border-t-blue-500" />
       </div>
     );
   }
@@ -249,7 +249,7 @@ export default function QuizPlay() {
     <div className="fade-in mx-auto max-w-2xl">
       {/* progresso */}
       <div className="mb-6">
-        <div className="mb-2 flex items-center justify-between text-sm text-zinc-400">
+        <div className="mb-2 flex items-center justify-between text-sm text-zinc-600 dark:text-zinc-400">
           <span>
             Pergunta {idx + 1} de {questions.length}
           </span>
@@ -258,7 +258,7 @@ export default function QuizPlay() {
           </span>
         </div>
         <div
-          className="h-2 w-full overflow-hidden rounded-full bg-zinc-800"
+          className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
           role="progressbar"
           aria-valuenow={idx + 1}
           aria-valuemin={1}
@@ -283,21 +283,21 @@ export default function QuizPlay() {
         >
           {timeLeft}
         </div>
-        <p className="text-lg font-semibold text-white">{question.question}</p>
+        <p className="text-lg font-semibold text-zinc-900 dark:text-white">{question.question}</p>
       </div>
 
       {/* opções (A–D; atalhos 1–4) */}
       <div className="grid gap-3">
         {question.options.map((opt, i) => {
           let cls =
-            'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-blue-500/50';
+            'border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:border-blue-500/50';
           if (revealed) {
             if (question.correctIndex >= 0 && i === question.correctIndex) {
               cls = 'border-emerald-500 bg-emerald-900/40 text-emerald-200';
             } else if (i === selected) {
               cls = 'border-red-500 bg-red-900/40 text-red-200';
             } else {
-              cls = 'border-zinc-800 bg-zinc-900 text-zinc-500';
+              cls = 'border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-500';
             }
           }
           return (
@@ -308,7 +308,7 @@ export default function QuizPlay() {
               onClick={() => reveal(i)}
               className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed ${cls}`}
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-800 text-sm font-bold">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-200 dark:bg-zinc-800 text-sm font-bold">
                 {String.fromCharCode(65 + i)}
               </span>
               <span>{opt}</span>
@@ -318,11 +318,11 @@ export default function QuizPlay() {
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <Link to="/quiz" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-white">
+        <Link to="/quiz" className="inline-flex items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-white">
           <GiReturnArrow size={14} />
           Abandonar
         </Link>
-        <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+        <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-500">
           <GiLightBulb size={14} />
           Atalhos: 1–4 para responder
         </div>

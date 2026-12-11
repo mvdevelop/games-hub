@@ -36,7 +36,7 @@ function Podium({
               i === 1
                 ? 'bg-gradient-to-br from-yellow-400 to-amber-600 text-black'
                 : i === 0
-                  ? 'bg-gradient-to-br from-zinc-300 to-zinc-500 text-zinc-900'
+                  ? 'bg-gradient-to-br from-zinc-400 dark:from-zinc-300 to-zinc-400 dark:to-zinc-500 text-zinc-500 dark:text-zinc-900'
                   : 'bg-gradient-to-br from-orange-400 to-orange-700 text-black'
             }`}
             aria-label={`Posição ${labels[i]}`}
@@ -44,13 +44,13 @@ function Podium({
             {e.user.displayName.charAt(0).toUpperCase()}
           </div>
           <div className="w-full text-center">
-            <p className="text-sm font-semibold text-white">{e.user.displayName}</p>
-            <p className="text-xs text-zinc-400">{e.user.points.toLocaleString()} pts</p>
+            <p className="text-sm font-semibold text-zinc-900 dark:text-white">{e.user.displayName}</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">{e.user.points.toLocaleString()} pts</p>
           </div>
           <div
-            className={`mt-2 w-full ${heights[i]} rounded-t-lg bg-gradient-to-t from-zinc-800 to-zinc-700 border border-b-0 border-zinc-600 flex items-start justify-center`}
+            className={`mt-2 w-full ${heights[i]} rounded-t-lg bg-gradient-to-t from-zinc-300 dark:from-zinc-800 to-zinc-300 dark:to-zinc-700 border border-b-0 border-zinc-400 dark:border-zinc-600 flex items-start justify-center`}
           >
-            <span className="mt-2 text-2xl font-black text-zinc-300">{labels[i].replace('º', '')}</span>
+            <span className="mt-2 text-2xl font-black text-zinc-700 dark:text-zinc-300">{labels[i].replace('º', '')}</span>
           </div>
         </div>
       ))}
@@ -97,7 +97,7 @@ export default function Ranking() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24" role="status" aria-label="Carregando ranking">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-cyan-500" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-400 dark:border-zinc-700 border-t-cyan-500" />
       </div>
     );
   }
@@ -107,16 +107,16 @@ export default function Ranking() {
   return (
     <div className="fade-in">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-white">
+        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
           <span className="bg-gradient-to-r from-yellow-400 to-cyan-400 bg-clip-text text-transparent">
             Ranking
           </span>{' '}
-          <span className="text-lg font-medium text-zinc-400">· {view.season}</span>
+          <span className="text-lg font-medium text-zinc-600 dark:text-zinc-400">· {view.season}</span>
         </h1>
-        <p className="mt-2 text-zinc-400">
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
           Top 10 da estação.
           {source === 'static' && (
-            <span className="ml-1 text-xs text-zinc-500">(modo demo — dados estáticos)</span>
+            <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-500">(modo demo — dados estáticos)</span>
           )}
           {view.you && (
             <span className="ml-2 rounded-full bg-cyan-500/20 px-3 py-0.5 text-xs font-semibold text-cyan-300">
@@ -128,9 +128,9 @@ export default function Ranking() {
 
       <Podium entries={top3} />
 
-      <div className="overflow-hidden rounded-2xl border border-zinc-800">
+      <div className="overflow-hidden rounded-2xl border border-zinc-300 dark:border-zinc-800">
         <table className="w-full text-sm">
-          <thead className="bg-zinc-900 text-left text-zinc-400">
+          <thead className="bg-white dark:bg-zinc-900 text-left text-zinc-600 dark:text-zinc-400">
             <tr>
               <th className="px-4 py-3 font-medium">#</th>
               <th className="px-4 py-3 font-medium">Jogador</th>
@@ -143,16 +143,16 @@ export default function Ranking() {
             {rest.map(({ user: u, rank }) => (
               <tr
                 key={u.id}
-                className="border-t border-zinc-800/60 transition-colors hover:bg-zinc-900/60"
+                className="border-t border-zinc-300/60 dark:border-zinc-800/60 transition-colors hover:bg-zinc-200/60 dark:hover:bg-zinc-900/60"
               >
-                <td className="px-4 py-3 font-bold text-zinc-400">{rank}</td>
+                <td className="px-4 py-3 font-bold text-zinc-600 dark:text-zinc-400">{rank}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-sm font-bold text-white">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-sm font-bold text-zinc-900 dark:text-white">
                       {u.displayName.charAt(0).toUpperCase()}
                     </span>
                     <div>
-                      <p className="font-semibold text-white">{u.displayName}</p>
+                      <p className="font-semibold text-zinc-900 dark:text-white">{u.displayName}</p>
                       {u.badges.length > 0 && (
                         <div className="mt-0.5 flex gap-1.5 text-yellow-400" aria-label="Conquistas">
                           {u.badges.slice(0, 4).map((b) => (
@@ -165,7 +165,7 @@ export default function Ranking() {
                     </div>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-right text-zinc-300">{u.level}</td>
+                <td className="px-4 py-3 text-right text-zinc-700 dark:text-zinc-300">{u.level}</td>
                 <td className="px-4 py-3 text-right font-semibold text-cyan-300">
                   {u.points.toLocaleString()}
                 </td>
@@ -176,7 +176,7 @@ export default function Ranking() {
                       {u.currentStreak}
                     </span>
                   ) : (
-                    <span className="text-zinc-500">{u.currentStreak}</span>
+                    <span className="text-zinc-500 dark:text-zinc-500">{u.currentStreak}</span>
                   )}
                 </td>
               </tr>
@@ -186,8 +186,8 @@ export default function Ranking() {
       </div>
 
       {view.entries.length === 0 && (
-        <p className="py-16 text-center text-zinc-400">
-          <GiTrophy size={40} className="mx-auto mb-3 text-zinc-600" />
+        <p className="py-16 text-center text-zinc-600 dark:text-zinc-400">
+          <GiTrophy size={40} className="mx-auto mb-3 text-zinc-500 dark:text-zinc-600" />
           Ainda não há rankings nesta estação. Seja o primeiro!
         </p>
       )}

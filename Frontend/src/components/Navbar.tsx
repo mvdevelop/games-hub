@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { GiGamepad, GiHouse, GiFire, GiLightBulb, GiDuel, GiTrophy } from 'react-icons/gi';
 import { FaMagnifyingGlass, FaUser, FaRightFromBracket, FaCircleDown } from 'react-icons/fa6';
 import { GiCrown } from 'react-icons/gi';
 import { useAuth } from '../contexts/AuthContext';
+import ThemeLanguageControls from './ThemeLanguageControls';
 
 interface NavLink {
   name: string;
@@ -13,6 +15,7 @@ interface NavLink {
 }
 
 const Navbar: React.FC = () => {
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -28,13 +31,14 @@ const Navbar: React.FC = () => {
     }
   };
 
-  // 5 itens — navegação enxuta (perfil/ranking acessados pelo menu do usuário)
+  // 5 itens — navegação enxuta (perfil/ranking acessados pelo menu do usuário;
+  // notícias/games/fórum entram pela Home como atalhos)
   const navLinks: NavLink[] = [
-    { name: 'Início', path: '/', icon: <GiHouse size={20} /> },
-    { name: 'Detonados', path: '/detonados', icon: <GiFire size={20} /> },
-    { name: 'Quiz', path: '/quiz', icon: <GiLightBulb size={20} /> },
-    { name: 'Batalhas', path: '/battles', icon: <GiDuel size={20} /> },
-    { name: 'Ranking', path: '/ranking', icon: <GiTrophy size={20} /> },
+    { name: t('nav.home'), path: '/', icon: <GiHouse size={20} /> },
+    { name: t('nav.walkthroughs'), path: '/detonados', icon: <GiFire size={20} /> },
+    { name: t('nav.quiz'), path: '/quiz', icon: <GiLightBulb size={20} /> },
+    { name: t('nav.battles'), path: '/battles', icon: <GiDuel size={20} /> },
+    { name: t('nav.ranking'), path: '/ranking', icon: <GiTrophy size={20} /> },
   ];
 
   const handleLogout = async (): Promise<void> => {
@@ -48,44 +52,44 @@ const Navbar: React.FC = () => {
       <button
         type="button"
         onClick={() => setUserMenuOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm transition-colors hover:border-blue-500/60"
+        className="flex items-center gap-2 rounded-full border border-zinc-400 dark:border-zinc-700 bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 text-sm transition-colors hover:border-blue-500/60"
         aria-haspopup="menu"
         aria-expanded={userMenuOpen}
-        aria-label={`Menu do usuário ${user.displayName}`}
+        aria-label={`${t('nav.userMenu')} ${user.displayName}`}
       >
         <GiCrown size={16} className="text-yellow-400" />
-        <span className="max-w-24 truncate text-zinc-200">{user.displayName}</span>
+        <span className="max-w-24 truncate text-zinc-800 dark:text-zinc-200">{user.displayName}</span>
         <span className="rounded-full bg-blue-600/30 px-2 py-0.5 text-xs font-semibold text-blue-300">
-          {user.points.toLocaleString()} pts
+          {user.points.toLocaleString()} {t('nav.points')}
         </span>
       </button>
 
       {userMenuOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-zinc-700 bg-zinc-900 p-2 shadow-2xl"
+          className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 shadow-2xl"
         >
-          <div className="border-b border-zinc-800 px-3 py-2">
-            <p className="truncate font-semibold text-white">{user.username}</p>
-            <p className="text-xs text-zinc-400">
-              Nível {user.level} · {user.xp.toLocaleString()} XP
+          <div className="border-b border-zinc-300 dark:border-zinc-800 px-3 py-2">
+            <p className="truncate font-semibold text-zinc-900 dark:text-white">{user.username}</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              {t('nav.level')} {user.level} · {user.xp.toLocaleString()} {t('nav.xp')}
             </p>
           </div>
           <Link
             to="/profile"
             role="menuitem"
-            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white"
+            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
             onClick={() => setUserMenuOpen(false)}
           >
-            <FaUser size={14} /> Meu perfil
+            <FaUser size={14} /> {t('nav.profile')}
           </Link>
           <button
             type="button"
             role="menuitem"
             onClick={() => void handleLogout()}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
           >
-            <FaRightFromBracket size={14} /> Sair
+            <FaRightFromBracket size={14} /> {t('nav.logout')}
           </button>
         </div>
       )}
@@ -94,27 +98,27 @@ const Navbar: React.FC = () => {
     <div className="flex items-center gap-2">
       <Link
         to="/login"
-        className="hidden rounded-lg px-3 py-1.5 text-sm text-zinc-300 transition-colors hover:text-white sm:block"
+        className="hidden rounded-lg px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-900 dark:hover:text-white sm:block"
       >
-        Entrar
+        {t('nav.login')}
       </Link>
       <Link
         to="/register"
-        className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-3 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-3 py-1.5 text-sm font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
       >
-        Registrar
+        {t('nav.register')}
       </Link>
     </div>
   );
 
   return (
-    <nav className="fixed top-0 w-full border-b border-zinc-800 bg-zinc-950/95 backdrop-blur-md z-50">
+    <nav className="fixed top-0 w-full border-b border-zinc-300 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md z-50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2" aria-label="Games-Hub — Início">
+          <Link to="/" className="flex items-center space-x-2" aria-label="Games-Hub — Home">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500">
-              <GiGamepad className="text-white" size={24} />
+              <GiGamepad className="text-zinc-900 dark:text-white" size={24} />
             </div>
             <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
               Games-Hub
@@ -127,7 +131,7 @@ const Navbar: React.FC = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className="flex items-center space-x-2 text-zinc-300 transition-colors hover:text-white"
+                className="flex items-center space-x-2 text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-900 dark:hover:text-white"
               >
                 {link.icon}
                 <span className="text-sm">{link.name}</span>
@@ -135,26 +139,27 @@ const Navbar: React.FC = () => {
             ))}
           </div>
 
-          {/* Busca (desktop) + usuário */}
+          {/* Busca (desktop) + controles de tema/idioma + usuário */}
           <div className="hidden items-center space-x-4 md:flex">
             <form onSubmit={handleSearch} className="relative w-56">
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar..."
-                aria-label="Buscar"
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2 pl-9 pr-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder={t('nav.searchPlaceholder')}
+                aria-label={t('nav.search')}
+                className="w-full rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 py-2 pl-9 pr-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <FaMagnifyingGlass className="absolute left-2.5 top-2 text-zinc-400" size={14} />
+              <FaMagnifyingGlass className="absolute left-2.5 top-2 text-zinc-600 dark:text-zinc-400" size={14} />
             </form>
+            <ThemeLanguageControls />
             {userChip}
           </div>
 
           {/* Botão mobile */}
           <button
             type="button"
-            className="text-zinc-300 transition-colors hover:text-white lg:hidden"
+            className="text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-900 dark:hover:text-white lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Alternar menu"
             aria-expanded={isMenuOpen}
@@ -165,37 +170,40 @@ const Navbar: React.FC = () => {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="mt-4 space-y-3 rounded-lg border border-zinc-700 bg-zinc-900 p-4 lg:hidden">
+          <div className="mt-4 space-y-3 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 lg:hidden">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className="flex items-center space-x-3 p-2 text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+                className="flex items-center space-x-3 p-2 text-zinc-700 dark:text-zinc-300 transition hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.icon}
                 <span>{link.name}</span>
               </Link>
             ))}
-            <form onSubmit={handleSearch} className="relative border-t border-zinc-700 pt-3">
+            <div className="border-t border-zinc-400 dark:border-zinc-700 pt-3">
+              <ThemeLanguageControls align="left" />
+            </div>
+            <form onSubmit={handleSearch} className="relative border-t border-zinc-400 dark:border-zinc-700 pt-3">
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar..."
-                aria-label="Buscar"
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 py-2 pl-9 pr-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder={t('nav.searchPlaceholder')}
+                aria-label={t('nav.search')}
+                className="w-full rounded-lg border border-zinc-400 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 py-2 pl-9 pr-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <FaMagnifyingGlass className="absolute left-3 top-2 text-zinc-400" size={14} />
+              <FaMagnifyingGlass className="absolute left-3 top-2 text-zinc-600 dark:text-zinc-400" size={14} />
               <button
                 type="submit"
-                className="mt-2 w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2 text-sm font-semibold text-white"
+                className="mt-2 w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2 text-sm font-semibold text-zinc-900 dark:text-white"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Buscar
+                {t('nav.search')}
               </button>
             </form>
-            <div className="border-t border-zinc-700 pt-3">{userChip}</div>
+            <div className="border-t border-zinc-400 dark:border-zinc-700 pt-3">{userChip}</div>
           </div>
         )}
       </div>
