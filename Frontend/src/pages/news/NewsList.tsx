@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { GiNewspaper, GiCompass, GiStar } from 'react-icons/gi';
+import { GiNewspaper, GiCompass } from 'react-icons/gi';
+import { FaStar } from 'react-icons/fa6';
 import { newsApi } from '../../services/news';
 import { assetUrl } from '../../utils/markdown';
 import type { NewsItem, Paginated } from '../../types';
@@ -33,7 +34,7 @@ function NewsCard({ item, featured }: { item: NewsItem; featured?: boolean }) {
         <div className="absolute left-4 top-4 flex gap-2">
           {item.featured && (
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-semibold text-white">
-              <GiStar size={11} /> {t('news.featured')}
+              <FaStar size={11} /> {t('news.featured')}
             </span>
           )}
           <span className="rounded-full border border-blue-500/40 bg-zinc-50/70 dark:bg-zinc-950/70 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide text-blue-400">

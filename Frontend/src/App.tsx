@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad, GiUsers } from 'react-icons/gi';
+import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
+import { FaUsers } from 'react-icons/fa6';
 import Navbar from './components/Navbar';
 import ErrorBoundary from './components/ErrorBoundary';
 import WalkthroughsList from './pages/detonados/WalkthroughsList';
@@ -19,6 +20,7 @@ import GamesList from './pages/games/GamesList';
 import GameDetail from './pages/games/GameDetail';
 import ForumHome from './pages/forum/ForumHome';
 import ForumThread from './pages/forum/ForumThread';
+import PwaControls from './components/PwaControls';
 
 /**
  * Home: hero + módulos do site. News/Games/Forum entram agora como
@@ -33,7 +35,7 @@ const Home = () => {
     { icon: <GiLightBulb size={22} />, title: t('home.modules.quiz.title'), desc: t('home.modules.quiz.desc'), to: '/quiz' },
     { icon: <GiDuel size={22} />, title: t('home.modules.battles.title'), desc: t('home.modules.battles.desc'), to: '/battles' },
     { icon: <GiTrophy size={22} />, title: t('home.modules.ranking.title'), desc: t('home.modules.ranking.desc'), to: '/ranking' },
-    { icon: <GiUsers size={22} />, title: t('home.modules.forum.title'), desc: t('home.modules.forum.desc'), to: '/forum' },
+    { icon: <FaUsers size={22} />, title: t('home.modules.forum.title'), desc: t('home.modules.forum.desc'), to: '/forum' },
   ];
 
   return (
@@ -157,6 +159,9 @@ function App() {
           <p>{t('common.rights')}</p>
         </div>
       </footer>
+
+      {/* PWA: banner offline + prompt de instalação */}
+      <PwaControls />
     </div>
   );
 }

@@ -13,12 +13,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import './index.css';
 
 // PWA: registra o service worker e permite atualização de versão sem reload
-registerSW({
-  immediate: true,
-  onOfflineError() {
-    console.warn('[pwa] erro ao registrar o service worker');
-  },
-});
+registerSW({ immediate: true });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

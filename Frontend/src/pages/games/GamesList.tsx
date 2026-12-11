@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { GiGamepad, GiCompass, GiFire, GiStar } from 'react-icons/gi';
+import { GiGamepad, GiCompass, GiFire } from 'react-icons/gi';
+import { FaStar } from 'react-icons/fa6';
 import { gamesApi } from '../../services/games';
 import { assetUrl } from '../../utils/markdown';
 import type { GameItem, Paginated } from '../../types';
@@ -51,7 +52,7 @@ function GameCard({ item }: { item: GameItem }) {
         <div className="mb-4 flex items-center gap-3 text-sm">
           {item.averageScore > 0 ? (
             <span className="inline-flex items-center gap-1 font-semibold text-yellow-400">
-              <GiStar size={14} /> {item.averageScore}
+              <FaStar size={14} /> {item.averageScore}
             </span>
           ) : (
             <span className="text-zinc-500">—</span>

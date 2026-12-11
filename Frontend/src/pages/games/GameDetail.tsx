@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-import { GiFire, GiReturnArrow, GiStar, GiGamepad } from 'react-icons/gi';
+import { GiFire, GiReturnArrow, GiGamepad } from 'react-icons/gi';
+import { FaStar } from 'react-icons/fa6';
 import MarkdownBody from '../../components/MarkdownBody';
 import { gamesApi } from '../../services/games';
 import { useAuth } from '../../contexts/AuthContext';
@@ -15,7 +16,7 @@ function Stars({ value }: { value: number }) {
   return (
     <span className="inline-flex items-center gap-0.5 text-yellow-400" aria-label={`${value}/10`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <GiStar key={i} size={14} className={i <= filled ? '' : 'opacity-30'} />
+        <FaStar key={i} size={14} className={i <= filled ? '' : 'opacity-30'} />
       ))}
     </span>
   );
@@ -268,7 +269,7 @@ export default function GameDetail() {
                         {r.author?.displayName ?? r.author?.username}
                       </span>
                       <span className="flex items-center gap-1 text-sm font-bold text-blue-500">
-                        <GiStar size={14} /> {r.rating}/10
+                        <FaStar size={14} /> {r.rating}/10
                       </span>
                     </div>
                     <p className="text-sm text-zinc-700 dark:text-zinc-300">{r.text}</p>

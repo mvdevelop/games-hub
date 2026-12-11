@@ -298,5 +298,6 @@ export const en: Dict = {
   },
   pwa: {
     offline: 'You are offline',
+    install: 'Install app',
   },
 };

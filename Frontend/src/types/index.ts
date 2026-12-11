@@ -156,6 +156,7 @@ export interface ThreadItem {
   pinned: boolean;
   locked: boolean;
   lastReplyAt: string | null;
+  createdAt?: string;
   author: { id: string; username: string; displayName: string };
   category?: ForumCategory | { id: string; name: string; slug: string };
 }

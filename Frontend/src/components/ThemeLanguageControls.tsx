@@ -73,8 +73,8 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
                     : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800'
                 }`}
               >
-                {l.native}
-                {lang === l.code && <FaCircleDown className="hidden" aria-hidden />}
+                <span>{l.native}</span>
+                {lang === l.code && <FaCheck size={12} className="text-blue-500" />}
               </button>
             ))}
           </div>

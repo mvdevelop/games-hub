@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-import { GiReturnArrow, GiLock, GiThumbTack, GiFire, FaThumbsUp } from 'react-icons/fa6';
+import { GiReturnArrow, GiFire } from 'react-icons/gi';
+import { FaLock, FaThumbtack, FaThumbsUp } from 'react-icons/fa6';
 import MarkdownBody from '../../components/MarkdownBody';
 import { forumApi } from '../../services/forum';
 import { useAuth } from '../../contexts/AuthContext';
@@ -120,12 +121,12 @@ export default function ForumThread() {
         <div className="mb-3 flex flex-wrap items-center gap-2">
           {thread.pinned && (
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-600/15 px-2 py-0.5 text-xs font-semibold text-blue-500">
-              <GiThumbTack size={11} /> {t('forum.pinned')}
+              <FaThumbtack size={11} /> {t('forum.pinned')}
             </span>
           )}
           {thread.locked && (
             <span className="inline-flex items-center gap-1 rounded-full bg-zinc-400/20 dark:bg-zinc-700 px-2 py-0.5 text-xs font-semibold text-zinc-500">
-              <GiLock size={11} /> {t('forum.locked')}
+              <FaLock size={11} /> {t('forum.locked')}
             </span>
           )}
           {thread.category && (
@@ -137,7 +138,7 @@ export default function ForumThread() {
         <h1 className="mb-3 text-2xl font-bold text-zinc-900 dark:text-white">{thread.title}</h1>
         <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
           {thread.author?.displayName ?? thread.author?.username} ·{' '}
-          {new Date(thread.createdAt).toLocaleDateString('pt-BR')}
+          {thread.createdAt ? new Date(thread.createdAt).toLocaleDateString('pt-BR') : ''}
         </p>
         <MarkdownBody source={thread.body} />
         <div className="mt-5 flex items-center gap-3 border-t border-zinc-300 dark:border-zinc-800 pt-4">

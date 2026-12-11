@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-import { GiUsers, GiPlus, GiThumbTack, GiLock, GiFire } from 'react-icons/gi';
+import { GiFire } from 'react-icons/gi';
+import { FaUsers, FaPlus, FaThumbtack, FaLock } from 'react-icons/fa6';
 import { forumApi } from '../../services/forum';
 import { useAuth } from '../../contexts/AuthContext';
 import type { ForumCategory, ThreadItem } from '../../types';
@@ -18,12 +19,12 @@ function ThreadCard({ thread }: { thread: ThreadItem }) {
         <div className="mb-1 flex flex-wrap items-center gap-2">
           {thread.pinned && (
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-600/15 px-2 py-0.5 text-xs font-semibold text-blue-500">
-              <GiThumbTack size={11} /> {t('forum.pinned')}
+              <FaThumbtack size={11} /> {t('forum.pinned')}
             </span>
           )}
           {thread.locked && (
             <span className="inline-flex items-center gap-1 rounded-full bg-zinc-400/20 dark:bg-zinc-700 px-2 py-0.5 text-xs font-semibold text-zinc-500">
-              <GiLock size={11} /> {t('forum.locked')}
+              <FaLock size={11} /> {t('forum.locked')}
             </span>
           )}
           {thread.category && (
@@ -40,7 +41,9 @@ function ThreadCard({ thread }: { thread: ThreadItem }) {
           {thread.author?.displayName ?? thread.author?.username} ·{' '}
           {thread.lastReplyAt
             ? new Date(thread.lastReplyAt).toLocaleDateString('pt-BR')
-            : new Date(thread.createdAt).toLocaleDateString('pt-BR')}
+            : thread.createdAt
+              ? new Date(thread.createdAt).toLocaleDateString('pt-BR')
+              : ''}
         </p>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-1 text-right text-xs text-zinc-500">
@@ -220,7 +223,7 @@ export default function ForumHome() {
         <aside>
           <div className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-5">
             <div className="mb-3 flex items-center gap-2">
-              <GiPlus size={18} className="text-blue-400" />
+              <FaPlus size={18} className="text-blue-400" />
               <h2 className="font-bold text-zinc-900 dark:text-white">{t('forum.newThread')}</h2>
             </div>
             <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">{t('forum.newThreadDesc')}</p>

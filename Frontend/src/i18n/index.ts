@@ -56,6 +56,3 @@ export function getAppLanguage(): Language {
 }
 
 export default i18n;
-
-/** Conveniência para tipos: `t` que conhece a árvore de chaves. */
-export type { Dict };
