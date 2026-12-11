@@ -11,6 +11,7 @@ export const es: Dict = {
     rights: '© 2026 Games-Hub. Todos los derechos reservados.',
     reload: 'Recargar página',
     retry: 'Intentar de nuevo',
+    errorBody: 'Un error inesperado impidió la renderización de esta sección. Intente recargar la página.',
   },
   nav: {
     home: 'Inicio',
