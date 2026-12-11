@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import { GiFire, GiLightBulb, GiTrophy, GiReturnArrow } from 'react-icons/gi';
 import { quizApi, LOCAL_QUIZ, type LocalQuestion } from '../../services/quiz';
@@ -11,6 +12,7 @@ type Question = LocalQuestion;
 const TIMER_SECONDS = 20;
 
 export default function QuizPlay() {
+  const { t } = useTranslation();
   const [params] = useSearchParams();
   const src = params.get('src') === 'api' ? 'api' : 'local';
   const cat = params.get('cat') ?? 'geral';
@@ -75,7 +77,7 @@ export default function QuizPlay() {
           setLoading(false);
         } catch {
           if (!alive) return;
-          toast.warning('Servidor offline — usando banco local de quiz.');
+          toast.warning(t('quiz.offlineToast'));
           applyLocal();
         }
       } else {
@@ -87,7 +89,7 @@ export default function QuizPlay() {
     return () => {
       alive = false;
     };
-  }, [src, cat, diff]);
+  }, [src, cat, diff, t]);
 
   const finish = useCallback(async () => {
     const qs = questionsRef.current;
@@ -133,10 +135,10 @@ export default function QuizPlay() {
 
       // feedback instantâneo (o gabarito só é conhecido em modo local/resultado)
       if (choice === -1) {
-        toast.info('Tempo esgotado.');
+        toast.info(t('quiz.timeUp'));
       } else if (q.correctIndex >= 0) {
-        if (choice === q.correctIndex) toast.success('Acertou!');
-        else toast.error(`Era: ${q.options[q.correctIndex]}`);
+        if (choice === q.correctIndex) toast.success(t('quiz.correct'));
+        else toast.error(`${t('quiz.answerWas')} ${q.options[q.correctIndex]}`);
       }
 
       const isLast = i + 1 >= qs.length;
@@ -154,7 +156,7 @@ export default function QuizPlay() {
         }
       }, 1000);
     },
-    [finish],
+    [finish, t],
   );
 
   // timer por pergunta
@@ -190,15 +192,17 @@ export default function QuizPlay() {
       <div className="fade-in mx-auto max-w-xl text-center">
         <GiTrophy size={72} className="mx-auto mb-4 text-yellow-400" />
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
-          {result.correct} de {result.total}
+          {result.correct} {t('quiz.of')} {result.total}
         </h1>
         <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
-          {pct >= 80 ? 'Excelente!' : pct >= 50 ? 'Muito bom!' : 'Continue treinando!'}
+          {pct >= 80 ? t('quiz.resultExcellent') : pct >= 50 ? t('quiz.resultGood') : t('quiz.resultKeep')}
         </p>
         {src === 'local' && (
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">(modo offline — XP não registrado)</p>
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">{t('quiz.offlineNote')}</p>
         )}
-        <div className="mt-6 text-2xl font-bold text-blue-400">+{result.xp} XP</div>
+        <div className="mt-6 text-2xl font-bold text-blue-400">
+          +{result.xp} {t('profile.xp')}
+        </div>
 
         {/* revisão das perguntas (gabarito chega no submit/API ou banco local) */}
         {result.questions.length > 0 && (
@@ -207,7 +211,7 @@ export default function QuizPlay() {
               <div key={q.id} className="rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-3">
                 <p className="text-sm font-semibold text-zinc-900 dark:text-white">{q.question}</p>
                 <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                  Resposta: {q.options[q.correctIndex] ?? '—'}
+                  {t('quiz.answerLabel')}: {q.options[q.correctIndex] ?? '—'}
                   {q.explanation && <span className="mt-1 block text-zinc-500 dark:text-zinc-500">{q.explanation}</span>}
                 </p>
               </div>
@@ -221,14 +225,14 @@ export default function QuizPlay() {
             onClick={() => window.location.assign('/quiz')}
             className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
           >
-            Jogar de novo
+            {t('quiz.playAgain')}
           </button>
           <Link
             to="/battles"
             className="inline-flex items-center gap-2 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-2.5 font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800"
           >
             <GiFire size={16} />
-            Desafiar alguém
+            {t('quiz.challenge')}
           </Link>
         </div>
       </div>
@@ -237,7 +241,7 @@ export default function QuizPlay() {
 
   if (loading || !questions || questions.length === 0) {
     return (
-      <div className="flex items-center justify-center py-24" role="status" aria-label="Carregando quiz">
+      <div className="flex items-center justify-center py-24" role="status" aria-label={t('quiz.loadingQuiz')}>
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-400 dark:border-zinc-700 border-t-blue-500" />
       </div>
     );
@@ -251,7 +255,7 @@ export default function QuizPlay() {
       <div className="mb-6">
         <div className="mb-2 flex items-center justify-between text-sm text-zinc-600 dark:text-zinc-400">
           <span>
-            Pergunta {idx + 1} de {questions.length}
+            {t('quiz.questionOf', { current: idx + 1, total: questions.length })}
           </span>
           <span className="capitalize">
             {cat} · {diff}
@@ -263,7 +267,7 @@ export default function QuizPlay() {
           aria-valuenow={idx + 1}
           aria-valuemin={1}
           aria-valuemax={questions.length}
-          aria-label="Progresso do quiz"
+          aria-label={t('quiz.progress')}
         >
           <div
             className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
@@ -279,7 +283,7 @@ export default function QuizPlay() {
             timeLeft <= 5 ? 'border-red-500 text-red-400' : 'border-cyan-500 text-cyan-400'
           }`}
           role="timer"
-          aria-label={`${timeLeft} segundos restantes`}
+          aria-label={`${timeLeft} ${t('quiz.secondsLeft')}`}
         >
           {timeLeft}
         </div>
@@ -320,11 +324,11 @@ export default function QuizPlay() {
       <div className="mt-6 flex items-center justify-between">
         <Link to="/quiz" className="inline-flex items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-white">
           <GiReturnArrow size={14} />
-          Abandonar
+          {t('quiz.abandon')}
         </Link>
         <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-500">
           <GiLightBulb size={14} />
-          Atalhos: 1–4 para responder
+          {t('quiz.shortcuts')}
         </div>
       </div>
     </div>

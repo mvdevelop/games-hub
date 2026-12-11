@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import { GiSpy } from 'react-icons/gi';
 import { useAuth } from '../../contexts/AuthContext';
 
 export default function Login() {
+  const { t } = useTranslation();
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -17,16 +19,16 @@ export default function Login() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim() || password.length < 6) {
-      toast.warning('Preencha e-mail e senha (mínimo 6 caracteres).');
+      toast.warning(t('auth.msgMinEmailPass'));
       return;
     }
     setBusy(true);
     try {
       await login(email.trim(), password);
-      toast.success('Bem-vindo de volta!');
+      toast.success(t('auth.msgWelcome'));
       navigate(from ?? '/', { replace: true });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Falha no login.');
+      toast.error(err instanceof Error ? err.message : t('auth.msgLoginFail'));
     } finally {
       setBusy(false);
     }
@@ -37,10 +39,8 @@ export default function Login() {
       <div className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-8">
         <div className="mb-6 text-center">
           <GiSpy size={40} className="mx-auto mb-3 text-blue-400" />
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">Entrar no Games-Hub</h1>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Ganhe XP em quizzes e batalhas para subir no ranking.
-          </p>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">{t('auth.loginTitle')}</h1>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t('auth.loginSub')}</p>
         </div>
 
         <form
@@ -52,7 +52,7 @@ export default function Login() {
         >
           <div>
             <label htmlFor="login-email" className="mb-1 block text-sm text-zinc-700 dark:text-zinc-300">
-              E-mail
+              {t('auth.email')}
             </label>
             <input
               id="login-email"
@@ -66,7 +66,7 @@ export default function Login() {
           </div>
           <div>
             <label htmlFor="login-password" className="mb-1 block text-sm text-zinc-700 dark:text-zinc-300">
-              Senha
+              {t('auth.password')}
             </label>
             <input
               id="login-password"
@@ -85,14 +85,14 @@ export default function Login() {
             disabled={busy}
             className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {busy ? 'Entrando...' : 'Entrar'}
+            {busy ? t('auth.loginBusy') : t('auth.login')}
           </button>
         </form>
 
         <p className="mt-5 text-center text-sm text-zinc-600 dark:text-zinc-400">
-          Ainda não tem conta?{' '}
+          {t('auth.noAccount')}{' '}
           <Link to="/register" className="text-blue-400 underline-offset-4 hover:underline">
-            Registrar
+            {t('auth.registerCta')}
           </Link>
         </p>
       </div>

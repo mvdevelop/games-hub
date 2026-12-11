@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   GiTrophy,
   GiCrown,
@@ -22,6 +23,7 @@ function Podium({
 }: {
   entries: { user: PublicUser; rank: number }[];
 }) {
+  const { t } = useTranslation();
   // pódio visual: 2º - 1º - 3º
   const order = [entries[1], entries[0], entries[2]].filter(Boolean);
   const heights = ['h-24', 'h-32', 'h-20'];
@@ -39,13 +41,15 @@ function Podium({
                   ? 'bg-gradient-to-br from-zinc-400 dark:from-zinc-300 to-zinc-400 dark:to-zinc-500 text-zinc-500 dark:text-zinc-900'
                   : 'bg-gradient-to-br from-orange-400 to-orange-700 text-black'
             }`}
-            aria-label={`Posição ${labels[i]}`}
+            aria-label={`${t('ranking.position')} ${labels[i]}`}
           >
             {e.user.displayName.charAt(0).toUpperCase()}
           </div>
           <div className="w-full text-center">
             <p className="text-sm font-semibold text-zinc-900 dark:text-white">{e.user.displayName}</p>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">{e.user.points.toLocaleString()} pts</p>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              {e.user.points.toLocaleString()} {t('ranking.pointsSuffix')}
+            </p>
           </div>
           <div
             className={`mt-2 w-full ${heights[i]} rounded-t-lg bg-gradient-to-t from-zinc-300 dark:from-zinc-800 to-zinc-300 dark:to-zinc-700 border border-b-0 border-zinc-400 dark:border-zinc-600 flex items-start justify-center`}
@@ -59,6 +63,7 @@ function Podium({
 }
 
 export default function Ranking() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [view, setView] = useState<LeaderboardView | null>(null);
   const [source, setSource] = useState<'api' | 'static'>('static');
@@ -96,7 +101,7 @@ export default function Ranking() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24" role="status" aria-label="Carregando ranking">
+      <div className="flex items-center justify-center py-24" role="status" aria-label={t('ranking.loading')}>
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-400 dark:border-zinc-700 border-t-cyan-500" />
       </div>
     );
@@ -109,18 +114,18 @@ export default function Ranking() {
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
           <span className="bg-gradient-to-r from-yellow-400 to-cyan-400 bg-clip-text text-transparent">
-            Ranking
+            {t('ranking.title')}
           </span>{' '}
           <span className="text-lg font-medium text-zinc-600 dark:text-zinc-400">· {view.season}</span>
         </h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          Top 10 da estação.
+          {t('ranking.subtitle')}
           {source === 'static' && (
-            <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-500">(modo demo — dados estáticos)</span>
+            <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-500">{t('ranking.demo')}</span>
           )}
           {view.you && (
             <span className="ml-2 rounded-full bg-cyan-500/20 px-3 py-0.5 text-xs font-semibold text-cyan-300">
-              Você está em {view.you.rank}º lugar
+              {t('ranking.youAt')} {view.you.rank}º {t('ranking.youPlace')}
             </span>
           )}
         </p>
@@ -133,10 +138,10 @@ export default function Ranking() {
           <thead className="bg-white dark:bg-zinc-900 text-left text-zinc-600 dark:text-zinc-400">
             <tr>
               <th className="px-4 py-3 font-medium">#</th>
-              <th className="px-4 py-3 font-medium">Jogador</th>
-              <th className="px-4 py-3 font-medium text-right">Nível</th>
-              <th className="px-4 py-3 font-medium text-right">Pontos</th>
-              <th className="px-4 py-3 font-medium text-right">Sequência</th>
+              <th className="px-4 py-3 font-medium">{t('ranking.player')}</th>
+              <th className="px-4 py-3 font-medium text-right">{t('ranking.level')}</th>
+              <th className="px-4 py-3 font-medium text-right">{t('ranking.points')}</th>
+              <th className="px-4 py-3 font-medium text-right">{t('ranking.streak')}</th>
             </tr>
           </thead>
           <tbody>
@@ -154,7 +159,7 @@ export default function Ranking() {
                     <div>
                       <p className="font-semibold text-zinc-900 dark:text-white">{u.displayName}</p>
                       {u.badges.length > 0 && (
-                        <div className="mt-0.5 flex gap-1.5 text-yellow-400" aria-label="Conquistas">
+                        <div className="mt-0.5 flex gap-1.5 text-yellow-400" aria-label={t('ranking.achievements')}>
                           {u.badges.slice(0, 4).map((b) => (
                             <span key={b.code} title={b.name}>
                               {BADGE_ICONS[b.code] ?? <GiMedal size={14} />}
@@ -188,7 +193,7 @@ export default function Ranking() {
       {view.entries.length === 0 && (
         <p className="py-16 text-center text-zinc-600 dark:text-zinc-400">
           <GiTrophy size={40} className="mx-auto mb-3 text-zinc-500 dark:text-zinc-600" />
-          Ainda não há rankings nesta estação. Seja o primeiro!
+          {t('ranking.empty')}
         </p>
       )}
     </div>

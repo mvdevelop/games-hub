@@ -1,17 +1,19 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { GiCrown, GiMedal, GiFire, GiTrophy, GiDuel } from 'react-icons/gi';
 import { useAuth } from '../contexts/AuthContext';
 import ProtectedRoute from '../components/ProtectedRoute';
 
 function ProfileInner() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   if (!user) return null;
 
   const stats = [
-    { icon: <GiTrophy size={22} />, label: 'Pontos', value: user.points.toLocaleString() },
-    { icon: <GiFire size={22} />, label: 'XP', value: user.xp.toLocaleString() },
-    { icon: <GiCrown size={22} />, label: 'Nível', value: String(user.level) },
-    { icon: <GiDuel size={22} />, label: 'Vitórias', value: String(user.battlesWon) },
+    { icon: <GiTrophy size={22} />, label: t('profile.points'), value: user.points.toLocaleString() },
+    { icon: <GiFire size={22} />, label: t('profile.xp'), value: user.xp.toLocaleString() },
+    { icon: <GiCrown size={22} />, label: t('profile.level'), value: String(user.level) },
+    { icon: <GiDuel size={22} />, label: t('profile.wins'), value: String(user.battlesWon) },
   ];
 
   return (
@@ -54,13 +56,13 @@ function ProfileInner() {
           to="/quiz"
           className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
         >
-          Ganhar mais XP
+          {t('profile.earnMore')}
         </Link>
         <Link
           to="/ranking"
           className="rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800"
         >
-          Ver ranking
+          {t('profile.viewRanking')}
         </Link>
       </div>
     </div>
