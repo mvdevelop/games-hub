@@ -29,7 +29,7 @@ export const LANGUAGES: { code: Language; native: string }[] = [
   { code: 'es', native: 'Español' },
 ];
 
-i18n.use(initReactI18next).init({
+void i18n.use(initReactI18next).init({
   resources: {
     pt: { translation: pt },
     en: { translation: en },

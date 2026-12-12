@@ -13,7 +13,12 @@ type HasId = { _id?: unknown; id?: unknown };
 
 function toId(raw: unknown): string {
   if (raw == null) return '';
-  return typeof raw === 'string' ? raw : String(raw);
+  if (typeof raw === 'string') return raw;
+  if (typeof raw === 'number' || typeof raw === 'bigint') return raw.toString();
+  if (typeof raw === 'object' && raw !== null && 'toString' in raw && typeof raw.toString === 'function') {
+    return raw.toString();
+  }
+  return '';
 }
 
 /**

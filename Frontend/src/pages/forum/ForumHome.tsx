@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import { GiFire } from 'react-icons/gi';
-import { FaUsers, FaPlus, FaThumbtack, FaLock } from 'react-icons/fa6';
+import { FaPlus, FaThumbtack, FaLock } from 'react-icons/fa6';
 import { forumApi } from '../../services/forum';
 import { useAuth } from '../../contexts/AuthContext';
 import type { ForumCategory, ThreadItem } from '../../types';

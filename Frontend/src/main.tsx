@@ -24,7 +24,7 @@ createRoot(document.getElementById('root')!).render(
           <ToastContainer
             position="top-right"
             autoClose={3500}
-            theme="dark"
+            theme="colored"
             closeOnClick
             pauseOnHover
           />
