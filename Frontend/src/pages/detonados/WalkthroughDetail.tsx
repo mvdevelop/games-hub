@@ -6,6 +6,21 @@ import { walkthroughsApi } from '../../services/walkthroughs';
 import { assetUrl, parseToc } from '../../utils/markdown';
 import MarkdownBody from '../../components/MarkdownBody';
 import type { WalkthroughDetail } from '../../types';
+import { Badge, Button, Card, EmptyState, Skeleton } from '../../components/ui';
+import { FaArrowLeft, FaDownload, FaBookOpen } from 'react-icons/fa6';
+import { useState } from 'react';
+
+function DetailSkeleton() {
+  return (
+    <div className="space-y-8" role="status" aria-label="Carregando detonado">
+      <Skeleton className="h-5 w-40" />
+      <Card className="overflow-hidden p-0">
+        <Skeleton className="h-64 rounded-none sm:h-80" />
+        <div className="space-y-4 p-6"><Skeleton className="h-4 w-32" /><Skeleton className="h-10 w-4/5" /><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-2/3" /></div>
+      </Card>
+    </div>
+  );
+}
 
 export default function WalkthroughDetail() {
   const { t } = useTranslation();

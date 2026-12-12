@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaMoon, FaSun, FaLanguage, FaCheck } from 'react-icons/fa6';
 import { useTheme } from '../contexts/ThemeContext';
 import { LANGUAGES, setAppLanguage, type Language } from '../i18n';
@@ -12,6 +12,7 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
   const { t } = useTranslation();
   const { theme, toggle } = useTheme();
   const [langOpen, setLangOpen] = useState(false);
+  const languageRef = useRef<HTMLDivElement>(null);
   const [lang, setLang] = useState<Language>(() => {
     try {
       const saved = localStorage.getItem('gh_lang') as Language | null;
@@ -22,6 +23,22 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
       return 'pt';
     }
   });
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (languageRef.current && !languageRef.current.contains(event.target as Node)) setLangOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLangOpen(false);
+    };
+    document.addEventListener('mousedown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [langOpen]);
 
   const switchLang = (code: Language): void => {
     setLang(code);
@@ -37,13 +54,13 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
         onClick={toggle}
         aria-label={t('theme.toggle')}
         title={t('theme.toggle')}
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-colors hover:border-blue-500/60"
+        className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gh-border bg-gh-surface-raised text-gh-text-muted transition-colors hover:border-gh-primary/60 hover:text-gh-primary"
       >
         {theme === 'dark' ? <FaSun size={14} /> : <FaMoon size={14} />}
       </button>
 
       {/* Idioma */}
-      <div className="relative">
+      <div ref={languageRef} className="relative">
         <button
           type="button"
           onClick={() => setLangOpen((v) => !v)}
@@ -51,7 +68,7 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
           title={t('language.label')}
           aria-haspopup="menu"
           aria-expanded={langOpen}
-          className="flex h-8 items-center gap-1.5 rounded-full border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 text-xs font-semibold uppercase text-zinc-700 dark:text-zinc-300 transition-colors hover:border-blue-500/60"
+          className="flex min-h-11 items-center gap-1.5 rounded-full border border-gh-border bg-gh-surface-raised px-3 text-xs font-semibold uppercase text-gh-text-muted transition-colors hover:border-gh-primary/60 hover:text-gh-primary"
         >
           <FaLanguage size={13} />
           {lang}
@@ -59,7 +76,7 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
         {langOpen && (
           <div
             role="menu"
-            className="absolute top-full z-50 mt-2 min-w-32 rounded-xl border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-1.5 shadow-2xl"
+            className="absolute top-full z-50 mt-2 min-w-32 rounded-gh-lg border border-gh-border bg-gh-surface p-1.5 shadow-xl"
           >
             {LANGUAGES.map((l) => (
               <button
@@ -67,10 +84,10 @@ export default function ThemeLanguageControls({ align = 'right' }: { align?: 'le
                 type="button"
                 role="menuitem"
                 onClick={() => switchLang(l.code)}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-sm transition-colors ${
+                className={`flex min-h-11 w-full items-center justify-between rounded-gh-md px-3 py-1.5 text-sm transition-colors ${
                   lang === l.code
-                    ? 'bg-blue-600/15 font-semibold text-blue-500'
-                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800'
+                    ? 'bg-gh-primary-muted font-semibold text-gh-primary'
+                    : 'text-gh-text-muted hover:bg-gh-surface-raised hover:text-gh-text'
                 }`}
               >
                 <span>{l.native}</span>
