@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { GiGamepad, GiHouse, GiFire, GiLightBulb, GiDuel, GiTrophy } from 'react-icons/gi';
 import { FaMagnifyingGlass, FaUser, FaRightFromBracket, FaCircleDown } from 'react-icons/fa6';
@@ -20,7 +20,24 @@ const Navbar: React.FC = () => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, logout } = useAuth();
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setUserMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const closeMenus = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (userMenuRef.current && !userMenuRef.current.contains(target)) setUserMenuOpen(false);
+    };
+    document.addEventListener('mousedown', closeMenus);
+    return () => document.removeEventListener('mousedown', closeMenus);
+  }, []);
+
+  const isActive = (path: string) => path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,18 +65,18 @@ const Navbar: React.FC = () => {
   };
 
   const userChip = user ? (
-    <div className="relative">
+    <div ref={userMenuRef} className="relative">
       <button
         type="button"
         onClick={() => setUserMenuOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full border border-zinc-400 dark:border-zinc-700 bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 text-sm transition-colors hover:border-blue-500/60"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-gh-border bg-gh-surface-raised px-3 py-1.5 text-sm transition-colors hover:border-gh-primary/60"
         aria-haspopup="menu"
         aria-expanded={userMenuOpen}
         aria-label={`${t('nav.userMenu')} ${user.displayName}`}
       >
         <GiCrown size={16} className="text-yellow-400" />
-        <span className="max-w-24 truncate text-zinc-800 dark:text-zinc-200">{user.displayName}</span>
-        <span className="rounded-full bg-blue-600/30 px-2 py-0.5 text-xs font-semibold text-blue-300">
+        <span className="max-w-24 truncate text-gh-text">{user.displayName}</span>
+        <span className="rounded-full bg-gh-primary-muted px-2 py-0.5 text-xs font-semibold text-gh-primary">
           {user.points.toLocaleString()} {t('nav.points')}
         </span>
       </button>
@@ -67,18 +84,18 @@ const Navbar: React.FC = () => {
       {userMenuOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 shadow-2xl"
+          className="absolute right-0 top-full mt-2 w-56 rounded-gh-lg border border-gh-border bg-gh-surface p-2 shadow-xl"
         >
-          <div className="border-b border-zinc-300 dark:border-zinc-800 px-3 py-2">
-            <p className="truncate font-semibold text-zinc-900 dark:text-white">{user.username}</p>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+          <div className="border-b border-gh-border px-3 py-2">
+            <p className="truncate font-semibold text-gh-text">{user.username}</p>
+            <p className="text-xs text-gh-text-muted">
               {t('nav.level')} {user.level} · {user.xp.toLocaleString()} {t('nav.xp')}
             </p>
           </div>
           <Link
             to="/profile"
             role="menuitem"
-            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
+            className="mt-1 flex min-h-11 items-center gap-2 rounded-gh-md px-3 py-2 text-sm text-gh-text-muted hover:bg-gh-surface-raised hover:text-gh-text"
             onClick={() => setUserMenuOpen(false)}
           >
             <FaUser size={14} /> {t('nav.profile')}
@@ -87,7 +104,7 @@ const Navbar: React.FC = () => {
             type="button"
             role="menuitem"
             onClick={() => void handleLogout()}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
+            className="flex min-h-11 w-full items-center gap-2 rounded-gh-md px-3 py-2 text-sm text-gh-text-muted hover:bg-gh-surface-raised hover:text-gh-text"
           >
             <FaRightFromBracket size={14} /> {t('nav.logout')}
           </button>
@@ -131,7 +148,8 @@ const Navbar: React.FC = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className="flex items-center space-x-2 text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-900 dark:hover:text-white"
+                className={`relative flex min-h-11 items-center space-x-2 text-sm transition-colors hover:text-gh-text ${isActive(link.path) ? 'font-bold text-gh-primary' : 'text-gh-text-muted'}`}
+                aria-current={isActive(link.path) ? 'page' : undefined}
               >
                 {link.icon}
                 <span className="text-sm">{link.name}</span>

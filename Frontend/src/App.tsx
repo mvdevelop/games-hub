@@ -39,53 +39,46 @@ const Home = () => {
   ];
 
   return (
-    <div className="fade-in">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-gradient-to-br from-zinc-200 dark:from-zinc-900 to-zinc-50 dark:to-zinc-950 px-8 py-16">
-        <div className="max-w-2xl">
-          <span className="mb-4 inline-block rounded-full border border-blue-500/40 bg-zinc-50/60 dark:bg-zinc-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-blue-400">
+    <div className="fade-in space-y-12 pb-8">
+      <section className="relative isolate overflow-hidden rounded-gh-lg border border-gh-border bg-gh-surface px-6 py-12 shadow-gh-card sm:px-10 lg:px-16 lg:py-20">
+        <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 left-1/3 -z-10 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl" />
+        <div className="max-w-3xl">
+          <span className="inline-flex rounded-full border border-gh-primary/40 bg-gh-primary-muted px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">
             {t('home.badge')}
           </span>
-          <h1 className="text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
-            <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-              {t('home.title')}
-            </span>
+          <h1 className="mt-5 text-4xl font-black tracking-tight text-gh-text sm:text-5xl lg:text-6xl">
+            {t('home.title')}<span className="text-cyan-400">.</span>
           </h1>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">{t('home.subtitle')}</p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-gh-text-muted sm:text-lg">{t('home.subtitle')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/detonados"
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-3 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
-            >
-              <GiFire size={18} />
-              {t('home.ctaWalkthroughs')}
+            <Link to="/detonados" className="inline-flex min-h-11 items-center gap-2 rounded-gh-md bg-gh-primary px-5 py-3 font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-gh-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gh-surface">
+              <GiFire size={18} /> {t('home.ctaWalkthroughs')}
             </Link>
-            <Link
-              to="/quiz"
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-3 font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800"
-            >
-              <GiLightBulb size={18} />
-              {t('home.ctaQuiz')}
+            <Link to="/quiz" className="inline-flex min-h-11 items-center gap-2 rounded-gh-md border border-gh-border bg-gh-surface-raised px-5 py-3 font-bold text-gh-text transition-colors hover:border-gh-primary/60 hover:bg-gh-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gh-surface">
+              <GiLightBulb size={18} /> {t('home.ctaQuiz')}
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Módulos */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-bold text-zinc-900 dark:text-white">{t('home.explore')}</h2>
+      <section aria-labelledby="home-explore-heading">
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">Games-Hub</p>
+            <h2 id="home-explore-heading" className="mt-1 text-2xl font-black tracking-tight text-gh-text sm:text-3xl">{t('home.explore')}</h2>
+          </div>
+          <span className="hidden text-sm text-gh-text-muted sm:block">{modules.length} áreas</span>
+        </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {modules.map((m) => (
-            <Link
-              key={m.title}
-              to={m.to}
-              className="group rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/50"
-            >
-              <div className="mb-3 flex items-center gap-3">
-                <span className="text-blue-400 transition-transform group-hover:scale-110">{m.icon}</span>
-                <h3 className="font-semibold text-zinc-900 dark:text-white">{m.title}</h3>
+          {modules.map((m, index) => (
+            <Link key={m.title} to={m.to} className={`group rounded-gh-lg border border-gh-border bg-gh-surface p-5 shadow-gh-card transition-all duration-200 hover:-translate-y-1 hover:border-gh-primary/60 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${index === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
+              <div className="mb-4 flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-gh-md bg-gh-primary-muted text-gh-primary transition-colors group-hover:bg-gh-primary group-hover:text-white">{m.icon}</span>
+                <span aria-hidden="true" className="text-lg text-gh-text-muted transition-transform group-hover:translate-x-1 group-hover:text-gh-primary">→</span>
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">{m.desc}</p>
+              <h3 className="font-bold text-gh-text">{m.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-gh-text-muted">{m.desc}</p>
             </Link>
           ))}
         </div>
@@ -110,7 +103,7 @@ const NotFound = () => {
 function App() {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white">
+    <div className="min-h-screen bg-gh-bg text-gh-text">
       <Navbar />
       <main className="container mx-auto px-4 pt-24">
         <ErrorBoundary>
@@ -154,8 +147,8 @@ function App() {
         </ErrorBoundary>
       </main>
 
-      <footer className="mt-20 py-8 border-t border-zinc-300 dark:border-zinc-800">
-        <div className="container mx-auto px-4 text-center text-zinc-600 dark:text-zinc-500 text-sm">
+      <footer className="mt-20 border-t border-gh-border py-8">
+        <div className="container mx-auto px-4 text-center text-sm text-gh-text-muted">
           <p>{t('common.rights')}</p>
         </div>
       </footer>
