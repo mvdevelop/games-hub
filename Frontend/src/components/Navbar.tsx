@@ -33,8 +33,18 @@ const Navbar: React.FC = () => {
       const target = event.target as Node;
       if (userMenuRef.current && !userMenuRef.current.contains(target)) setUserMenuOpen(false);
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setUserMenuOpen(false);
+      setIsMenuOpen(false);
+    };
+
     document.addEventListener('mousedown', closeMenus);
-    return () => document.removeEventListener('mousedown', closeMenus);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', closeMenus);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const isActive = (path: string) => path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
@@ -177,9 +187,10 @@ const Navbar: React.FC = () => {
           {/* Botão mobile */}
           <button
             type="button"
-            className="text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-900 dark:hover:text-white lg:hidden"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-gh-md text-gh-text-muted transition-colors hover:bg-gh-surface-raised hover:text-gh-text lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Alternar menu"
+            aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <FaCircleDown size={24} /> : <GiGamepad size={26} />}
@@ -188,13 +199,14 @@ const Navbar: React.FC = () => {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="mt-4 space-y-3 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 lg:hidden">
+          <div id="mobile-navigation" className="mt-4 space-y-3 rounded-lg border border-gh-border bg-gh-surface p-4 lg:hidden">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className="flex items-center space-x-3 p-2 text-zinc-700 dark:text-zinc-300 transition hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white"
+                className={`flex min-h-11 items-center space-x-3 rounded-gh-md px-3 py-2 transition hover:bg-gh-surface-raised hover:text-gh-text ${isActive(link.path) ? 'bg-gh-primary-muted font-semibold text-gh-primary' : 'text-gh-text-muted'}`}
                 onClick={() => setIsMenuOpen(false)}
+                aria-current={isActive(link.path) ? 'page' : undefined}
               >
                 {link.icon}
                 <span>{link.name}</span>
