@@ -25,7 +25,7 @@ export const newsApi = {
     const res = await http.get<Paginated<NewsItem & WithId> & { items: NewsItem[] }>(
       `/api/v1/news${qs ? `?${qs}` : ''}`,
     );
-    res.data.items = withIds<NewsItem>(res.data.items) as unknown as NewsItem[];
+    res.data.items = withIds<NewsItem>(res.data.items);
     return res;
   },
 
@@ -33,7 +33,7 @@ export const newsApi = {
     const res = await http.get<{ news: NewsDetail; related: NewsItem[] }>(
       `/api/v1/news/${slug}`,
     );
-    res.data.news = withId(res.data.news) as unknown as NewsDetail;
+    res.data.news = withId(res.data.news);
     res.data.related = withIds<NewsItem>(res.data.related);
     return res;
   },

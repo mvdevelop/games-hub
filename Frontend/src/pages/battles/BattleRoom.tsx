@@ -253,7 +253,9 @@ export default function BattleRoom() {
     };
 
     void sync();
-    const poll = window.setInterval(sync, 3000);
+    const poll = window.setInterval(() => {
+      void sync();
+    }, 3000);
     return () => {
       alive = false;
       window.clearInterval(poll);
@@ -348,7 +350,7 @@ export default function BattleRoom() {
       };
     }
     return {
-      phase: remote.status as Phase,
+      phase: remote.status,
       ladderIndex: remote.ladderIndex,
       currentTurn: remote.currentTurn,
       question: remote.question

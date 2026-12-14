@@ -31,8 +31,8 @@ export const gamesApi = {
     const res = await http.get<{ game: GameItem; reviews: ReviewItem[] }>(
       `/api/v1/games/${slug}`,
     );
-    res.data.game = withId(res.data.game) as unknown as GameItem;
-    res.data.reviews = withIds<ReviewItem>(res.data.reviews) as ReviewItem[];
+    res.data.game = withId(res.data.game);
+    res.data.reviews = withIds<ReviewItem>(res.data.reviews);
     return res;
   },
 

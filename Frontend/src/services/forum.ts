@@ -18,7 +18,7 @@ export const forumApi = {
     const res = await http.get<{ category: ForumCategory; threads: ThreadItem[] }>(
       `/api/v1/forum/categories/${slug}`,
     );
-    res.data.category = withId(res.data.category) as unknown as ForumCategory;
+    res.data.category = withId(res.data.category);
     res.data.threads = withIds<ThreadItem>(res.data.threads);
     return res;
   },
@@ -27,14 +27,14 @@ export const forumApi = {
     const res = await http.get<{ thread: ThreadItem; replies: ReplyItem[] }>(
       `/api/v1/forum/threads/${slug}`,
     );
-    res.data.thread = withId(res.data.thread) as unknown as ThreadItem;
-    res.data.replies = withIds<ReplyItem>(res.data.replies) as ReplyItem[];
+    res.data.thread = withId(res.data.thread);
+    res.data.replies = withIds<ReplyItem>(res.data.replies);
     return res;
   },
 
   createThread: async (input: { title: string; body: string; category: string; tags?: string[] }) => {
     const res = await http.post<{ thread: ThreadItem }>('/api/v1/forum/threads', input);
-    res.data.thread = withId(res.data.thread) as unknown as ThreadItem;
+    res.data.thread = withId(res.data.thread);
     return res;
   },
 
@@ -43,7 +43,7 @@ export const forumApi = {
 
   addReply: async (input: { thread: string; body: string }) => {
     const res = await http.post<{ reply: ReplyItem }>('/api/v1/forum/replies', input);
-    res.data.reply = withId(res.data.reply) as unknown as ReplyItem;
+    res.data.reply = withId(res.data.reply);
     return res;
   },
 
