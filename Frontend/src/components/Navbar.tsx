@@ -125,13 +125,13 @@ const Navbar: React.FC = () => {
     <div className="flex items-center gap-2">
       <Link
         to="/login"
-        className="hidden rounded-lg px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-900 dark:hover:text-white sm:block"
+        className="hidden min-h-11 rounded-gh-md px-3 py-1.5 text-sm text-gh-text-muted transition-colors hover:bg-gh-surface-raised hover:text-gh-text sm:block"
       >
         {t('nav.login')}
       </Link>
       <Link
         to="/register"
-        className="rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-3 py-1.5 text-sm font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
+        className="inline-flex min-h-11 items-center rounded-gh-md bg-gh-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gh-primary-hover"
       >
         {t('nav.register')}
       </Link>
@@ -139,15 +139,15 @@ const Navbar: React.FC = () => {
   );
 
   return (
-    <nav className="fixed top-0 w-full border-b border-zinc-300 dark:border-zinc-800 bg-zinc-50/95 dark:bg-zinc-950/95 backdrop-blur-md z-50">
-      <div className="container mx-auto px-4 py-4">
+    <nav className="fixed top-0 z-50 w-full border-b border-gh-border bg-gh-bg/95 backdrop-blur-md">
+      <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2" aria-label="Games-Hub — Home">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500">
-              <GiGamepad className="text-zinc-900 dark:text-white" size={24} />
+            <div className="flex h-10 w-10 items-center justify-center rounded-gh-md bg-gh-primary text-white shadow-sm">
+              <GiGamepad size={24} />
             </div>
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent">
+            <span className="text-2xl font-bold tracking-tight text-gh-text">
               Games-Hub
             </span>
           </Link>
@@ -176,7 +176,7 @@ const Navbar: React.FC = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('nav.searchPlaceholder')}
                 aria-label={t('nav.search')}
-                className="w-full rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 py-2 pl-9 pr-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="min-h-11 w-full rounded-gh-md border border-gh-border bg-gh-surface py-2 pl-9 pr-3 text-sm text-gh-text placeholder:text-gh-text-muted focus:outline-none focus:ring-2 focus:ring-cyan-300"
               />
               <FaMagnifyingGlass className="absolute left-2.5 top-2 text-zinc-600 dark:text-zinc-400" size={14} />
             </form>
@@ -212,28 +212,28 @@ const Navbar: React.FC = () => {
                 <span>{link.name}</span>
               </Link>
             ))}
-            <div className="border-t border-zinc-400 dark:border-zinc-700 pt-3">
+            <div className="border-t border-gh-border pt-3">
               <ThemeLanguageControls align="left" />
             </div>
-            <form onSubmit={handleSearch} className="relative border-t border-zinc-400 dark:border-zinc-700 pt-3">
+            <form onSubmit={handleSearch} className="relative border-t border-gh-border pt-3">
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('nav.searchPlaceholder')}
                 aria-label={t('nav.search')}
-                className="w-full rounded-lg border border-zinc-400 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 py-2 pl-9 pr-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="min-h-11 w-full rounded-gh-md border border-gh-border bg-gh-bg py-2 pl-9 pr-3 text-gh-text placeholder:text-gh-text-muted focus:outline-none focus:ring-2 focus:ring-cyan-300"
               />
-              <FaMagnifyingGlass className="absolute left-3 top-2 text-zinc-600 dark:text-zinc-400" size={14} />
+              <FaMagnifyingGlass className="absolute left-3 top-3 text-gh-text-muted" size={14} />
               <button
                 type="submit"
-                className="mt-2 w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2 text-sm font-semibold text-zinc-900 dark:text-white"
+                className="mt-2 min-h-11 w-full rounded-gh-md bg-gh-primary py-2 text-sm font-semibold text-white transition-colors hover:bg-gh-primary-hover"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {t('nav.search')}
               </button>
             </form>
-            <div className="border-t border-zinc-400 dark:border-zinc-700 pt-3">{userChip}</div>
+            <div className="border-t border-gh-border pt-3">{userChip}</div>
           </div>
         )}
       </div>
