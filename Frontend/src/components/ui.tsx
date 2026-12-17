@@ -47,3 +47,21 @@ export function EmptyState({ title, description, action }: { title: string; desc
     </div>
   );
 }
+
+export function PageHeader({ eyebrow, title, description, action }: {
+  eyebrow?: string;
+  title: string;
+  description?: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <header className="flex flex-col gap-5 border-b border-gh-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="max-w-3xl">
+        {eyebrow && <p className="text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">{eyebrow}</p>}
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-gh-text sm:text-4xl">{title}</h1>
+        {description && <p className="mt-3 leading-7 text-gh-text-muted">{description}</p>}
+      </div>
+      {action && <div className="shrink-0">{action}</div>}
+    </header>
+  );
+}

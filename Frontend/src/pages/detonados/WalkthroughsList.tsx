@@ -5,7 +5,7 @@ import { GiFire, GiCompass, GiScrollUnfurled } from 'react-icons/gi';
 import { walkthroughsApi } from '../../services/walkthroughs';
 import { assetUrl } from '../../utils/markdown';
 import type { Walkthrough } from '../../types';
-import { Badge, Card, EmptyState, Skeleton } from '../../components/ui';
+import { Badge, Card, EmptyState, PageHeader, Skeleton } from '../../components/ui';
 
 function WalkthroughCard({ item }: { item: Walkthrough }) {
   const { t } = useTranslation();
@@ -58,11 +58,11 @@ export default function WalkthroughsList() {
 
   return (
     <div className="fade-in space-y-8">
-      <header className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">Games-Hub / Guides</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-gh-text sm:text-4xl">{t('walkthroughs.title')}</h1>
-        <p className="mt-3 text-gh-text-muted">{t('walkthroughs.subtitle')}{source === 'static' && <span className="ml-2 text-xs text-gh-primary">{t('walkthroughs.demo')}</span>}</p>
-      </header>
+      <PageHeader
+        eyebrow="Games-Hub / Guides"
+        title={t('walkthroughs.title')}
+        description={<>{t('walkthroughs.subtitle')}{source === 'static' && <span className="ml-2 text-xs text-gh-primary">{t('walkthroughs.demo')}</span>}</>}
+      />
       <div className="relative max-w-xl">
         <label htmlFor="walkthrough-search" className="sr-only">{t('walkthroughs.searchPlaceholder')}</label>
         <input id="walkthrough-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('walkthroughs.searchPlaceholder')} aria-label={t('walkthroughs.searchPlaceholder')} className="min-h-11 w-full rounded-gh-md border border-gh-border bg-gh-surface py-2.5 pl-11 pr-4 text-sm text-gh-text placeholder:text-gh-text-muted focus:border-gh-primary focus:outline-none focus:ring-2 focus:ring-gh-primary/30" />
