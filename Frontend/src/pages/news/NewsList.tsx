@@ -6,7 +6,7 @@ import { FaStar, FaArrowRight } from 'react-icons/fa6';
 import { newsApi } from '../../services/news';
 import { assetUrl } from '../../utils/markdown';
 import type { NewsItem, Paginated } from '../../types';
-import { Badge, Card, EmptyState, Skeleton } from '../../components/ui';
+import { Badge, Card, EmptyState, PageHeader, Skeleton } from '../../components/ui';
 
 function NewsCard({ item, featured }: { item: NewsItem; featured?: boolean }) {
   const { t } = useTranslation();
@@ -50,7 +50,11 @@ export default function NewsList() {
 
   return (
     <div className="fade-in space-y-8">
-      <header className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">Games-Hub / Editorial</p><h1 className="mt-2 text-3xl font-black tracking-tight text-gh-text sm:text-4xl">{t('news.title')}</h1><p className="mt-3 text-gh-text-muted">{t('news.subtitle')}{!apiOnline && <span className="ml-2 text-xs text-gh-primary">{t('news.demo')}</span>}</p></header>
+      <PageHeader
+        eyebrow="Games-Hub / Editorial"
+        title={t('news.title')}
+        description={<>{t('news.subtitle')}{!apiOnline && <span className="ml-2 text-xs text-gh-primary">{t('news.demo')}</span>}</>}
+      />
       {loading ? <NewsSkeletons /> : !data ? <EmptyState title={t('news.empty')} description={t('news.subtitle')} action={<Link to="/" className="text-sm font-semibold text-gh-primary hover:text-cyan-400">Voltar para o início</Link>} /> : <div className="space-y-10">{featured.length > 0 && <section aria-labelledby="featured-news"><div className="mb-4 flex items-center gap-3"><h2 id="featured-news" className="text-xl font-bold text-gh-text">{t('news.featured')}</h2><span className="h-px flex-1 bg-gh-border" /></div><div className="grid grid-cols-1 gap-6 sm:grid-cols-2">{featured.map((n) => <NewsCard key={n.id} item={n} featured />)}</div></section>}{rest.length > 0 && <section aria-labelledby="all-news"><div className="mb-4 flex items-center gap-3"><h2 id="all-news" className="text-xl font-bold text-gh-text">{t('news.allNews')}</h2><span className="h-px flex-1 bg-gh-border" /></div><div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{rest.map((n) => <NewsCard key={n.id} item={n} />)}</div></section>}{data.items.length === 0 && <EmptyState title={t('news.empty')} />}</div>}
       {apiOnline && <div className="flex flex-wrap items-center gap-2" aria-label="Filtrar notícias"><GiCompass size={16} className="text-gh-primary" /><button type="button" onClick={() => setParams({})} className={`min-h-11 rounded-full px-4 text-xs font-semibold transition-colors ${!category ? 'bg-gh-primary text-white' : 'border border-gh-border text-gh-text-muted hover:bg-gh-surface-raised'}`}>{t('games.allGames')}</button><button type="button" onClick={() => setParams({ category: 'esports' })} className={`min-h-11 rounded-full px-4 text-xs font-semibold transition-colors ${category === 'esports' ? 'bg-gh-primary text-white' : 'border border-gh-border text-gh-text-muted hover:bg-gh-surface-raised'}`}>esports</button></div>}
     </div>

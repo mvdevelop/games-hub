@@ -1,4 +1,5 @@
 import { Routes, Route, Link } from 'react-router-dom';
+import { FaArrowRight, FaBookOpen, FaComments, FaStar, FaUsers } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
 import { FaUsers } from 'react-icons/fa6';

@@ -5,6 +5,7 @@ import { GiLightBulb, GiCalendar, GiFire } from 'react-icons/gi';
 import { quizApi, LOCAL_QUIZ } from '../../services/quiz';
 import { useAuth } from '../../contexts/AuthContext';
 import { useState, useEffect } from 'react';
+import { Button, Card, PageHeader } from '../../components/ui';
 
 const DIFFICULTIES = [
   { id: 'easy', key: 'quiz.easy', color: 'text-emerald-400' },
@@ -64,20 +65,15 @@ export default function QuizHome() {
 
   return (
     <div className="fade-in">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
-          <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            {t('quiz.title')}
-          </span>
-        </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          {user ? t('quiz.subtitleAuthed') : t('quiz.subtitleGuest')}
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="Games-Hub / Quiz"
+        title={t('quiz.title')}
+        description={user ? t('quiz.subtitleAuthed') : t('quiz.subtitleGuest')}
+      />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         {/* Runner */}
-        <section className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-6">
+        <Card className="p-6">
           <h2 className="mb-4 text-xl font-bold text-zinc-900 dark:text-white">{t('quiz.quickGame')}</h2>
 
           <div className="mb-5">
@@ -121,27 +117,19 @@ export default function QuizHome() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => start('api')}
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90"
-            >
+            <Button type="button" onClick={() => start('api')}>
               <GiFire size={16} />
               {t('quiz.server')}
-            </button>
-            <button
-              type="button"
-              onClick={() => start('local')}
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-5 py-2.5 font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-200 dark:hover:bg-zinc-800"
-            >
+            </Button>
+            <Button type="button" variant="secondary" onClick={() => start('local')}>
               <GiLightBulb size={16} />
               {t('quiz.offline')} ({localCount} {t('quiz.offlineCount')})
-            </button>
+            </Button>
           </div>
-        </section>
+        </Card>
 
         {/* Desafio diário */}
-        <aside className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-6">
+        <Card className="p-6">
           <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-zinc-900 dark:text-white">
             <GiCalendar size={20} className="text-cyan-400" />
             {t('quiz.daily')}
@@ -183,7 +171,7 @@ export default function QuizHome() {
           ) : (
             <p className="text-sm text-zinc-500 dark:text-zinc-500">{t('common.loading')}</p>
           )}
-        </aside>
+        </Card>
       </div>
     </div>
   );

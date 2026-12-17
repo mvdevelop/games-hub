@@ -10,6 +10,7 @@ import {
 import { leaderboardApi, DEMO_LEADERBOARD } from '../../services/leaderboard';
 import { useAuth } from '../../contexts/AuthContext';
 import type { LeaderboardView, PublicUser } from '../../types';
+import { Card, PageHeader, Skeleton } from '../../components/ui';
 
 const BADGE_ICONS: Record<string, React.ReactNode> = {
   'first-win': <GiCrown size={16} />,
@@ -101,8 +102,9 @@ export default function Ranking() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24" role="status" aria-label={t('ranking.loading')}>
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-400 dark:border-zinc-700 border-t-cyan-500" />
+      <div className="space-y-6" role="status" aria-label={t('ranking.loading')}>
+        <Skeleton className="h-10 w-64" />
+        <Card className="p-6"><Skeleton className="mx-auto h-32 w-3/4" /><Skeleton className="mt-6 h-48 w-full" /></Card>
       </div>
     );
   }
@@ -111,25 +113,11 @@ export default function Ranking() {
 
   return (
     <div className="fade-in">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
-          <span className="bg-gradient-to-r from-yellow-400 to-cyan-400 bg-clip-text text-transparent">
-            {t('ranking.title')}
-          </span>{' '}
-          <span className="text-lg font-medium text-zinc-600 dark:text-zinc-400">· {view.season}</span>
-        </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          {t('ranking.subtitle')}
-          {source === 'static' && (
-            <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-500">{t('ranking.demo')}</span>
-          )}
-          {view.you && (
-            <span className="ml-2 rounded-full bg-cyan-500/20 px-3 py-0.5 text-xs font-semibold text-cyan-300">
-              {t('ranking.youAt')} {view.you.rank}º {t('ranking.youPlace')}
-            </span>
-          )}
-        </p>
-      </header>
+      <PageHeader
+        eyebrow={`Games-Hub / ${view.season}`}
+        title={t('ranking.title')}
+        description={<>{t('ranking.subtitle')}{source === 'static' && <span className="ml-2 text-xs text-gh-primary">{t('ranking.demo')}</span>}{view.you && <span className="ml-2 inline-flex rounded-full bg-gh-primary-muted px-3 py-0.5 text-xs font-semibold text-gh-primary">{t('ranking.youAt')} {view.you.rank}º {t('ranking.youPlace')}</span>}</>}
+      />
 
       <Podium entries={top3} />
 
