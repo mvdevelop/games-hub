@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import * as gamesService from '../services/games.service.js';
+import * as igdbService from '../services/igdb.service.js';
 
 export async function list(req: Request, res: Response): Promise<void> {
   const { platform, genre, search, page, limit, daily } = req.query as Record<
@@ -15,6 +16,12 @@ export async function list(req: Request, res: Response): Promise<void> {
     limit: limit ? Number(limit) : undefined,
   });
   res.json(result);
+}
+
+export async function listExternal(req: Request, res: Response): Promise<void> {
+  const { search, limit } = req.query as Record<string, string | undefined>;
+  const items = await igdbService.listIgdbGames({ search, limit: limit ? Number(limit) : undefined });
+  res.json({ items, total: items.length, page: 1, pages: 1, source: 'igdb' });
 }
 
 export async function getBySlug(req: Request, res: Response): Promise<void> {

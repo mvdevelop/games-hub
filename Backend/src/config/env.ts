@@ -39,4 +39,7 @@ export const env = {
   seasonEnd: process.env.SEASON_END ?? '2027-02-28',
 
   mvpdbApiKey: process.env.MVPDB_API_KEY ?? '',
+  igdbClientId: process.env.IGDB_CLIENT_ID ?? '',
+  igdbAccessToken: process.env.IGDB_ACCESS_TOKEN ?? '',
+  igdbApiUrl: process.env.IGDB_API_URL ?? 'https://api.igdb.com/v4',
 } as const;

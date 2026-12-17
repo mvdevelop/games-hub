@@ -27,6 +27,14 @@ export const gamesApi = {
     return res;
   },
 
+  external: (filters?: { search?: string; limit?: number }) => {
+    const params = new URLSearchParams();
+    if (filters?.search) params.set('search', filters.search);
+    if (filters?.limit) params.set('limit', String(filters.limit));
+    const qs = params.toString();
+    return http.get<Paginated<GameItem> & { source: 'igdb' }>(`/api/v1/games/external${qs ? `?${qs}` : ''}`);
+  },
+
   bySlug: async (slug: string) => {
     const res = await http.get<{ game: GameItem; reviews: ReviewItem[] }>(
       `/api/v1/games/${slug}`,

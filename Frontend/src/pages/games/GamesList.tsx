@@ -95,10 +95,14 @@ export default function GamesList() {
         setData(res.data);
         setApiOnline(true);
       })
-      .catch(() => {
+      .catch(() => gamesApi.external({ search: query || undefined, limit: 20 }).then((external) => {
+        if (!alive) return;
+        setData(external.data);
+        setApiOnline(false);
+      }).catch(() => {
         if (!alive) return;
         setData(null);
-      })
+      }))
       .finally(() => {
         if (alive) setLoading(false);
       });

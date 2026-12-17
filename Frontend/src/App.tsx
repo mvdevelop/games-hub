@@ -1,8 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom';
-import { FaArrowRight, FaBookOpen, FaComments, FaStar, FaUsers } from 'react-icons/fa6';
+import { FaArrowRight, FaBookOpen, FaComments, FaUsers } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
-import { FaUsers } from 'react-icons/fa6';
 import Navbar from './components/Navbar';
 import ErrorBoundary from './components/ErrorBoundary';
 import WalkthroughsList from './pages/detonados/WalkthroughsList';
@@ -40,50 +39,41 @@ const Home = () => {
   ];
 
   return (
-    <div className="fade-in space-y-12 pb-8">
-      <section className="relative isolate overflow-hidden rounded-gh-lg border border-gh-border bg-gh-surface px-6 py-12 shadow-gh-card sm:px-10 lg:px-16 lg:py-20">
-        <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 -z-10 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl" />
-        <div className="max-w-3xl">
-          <span className="inline-flex rounded-full border border-gh-primary/40 bg-gh-primary-muted px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">
-            {t('home.badge')}
-          </span>
-          <h1 className="mt-5 text-4xl font-black tracking-tight text-gh-text sm:text-5xl lg:text-6xl">
-            {t('home.title')}<span className="text-cyan-400">.</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-gh-text-muted sm:text-lg">{t('home.subtitle')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/detonados" className="inline-flex min-h-11 items-center gap-2 rounded-gh-md bg-gh-primary px-5 py-3 font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-gh-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gh-surface">
-              <GiFire size={18} /> {t('home.ctaWalkthroughs')}
-            </Link>
-            <Link to="/quiz" className="inline-flex min-h-11 items-center gap-2 rounded-gh-md border border-gh-border bg-gh-surface-raised px-5 py-3 font-bold text-gh-text transition-colors hover:border-gh-primary/60 hover:bg-gh-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gh-surface">
-              <GiLightBulb size={18} /> {t('home.ctaQuiz')}
-            </Link>
+    <div className="fade-in space-y-16 pb-8">
+      <section className="relative isolate -mx-4 min-h-[34rem] overflow-hidden bg-gh-surface shadow-none sm:min-h-[38rem] lg:min-h-[42rem]">
+        <img src="/home-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-[58%_center] sm:object-center" />
+        {/* A imagem ocupa toda a hero; as máscaras criam uma área de leitura sem esconder a arte. */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(9_15_28/.96)_0%,rgb(9_15_28/.84)_34%,rgb(9_15_28/.25)_72%,rgb(9_15_28/.08)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(9_15_28/.78)_0%,transparent_45%,rgb(9_15_28/.18)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-cyan-400/5 mix-blend-screen" />
+        <div className="flex min-h-[34rem] items-end px-6 py-12 sm:min-h-[38rem] sm:px-10 sm:py-16 lg:min-h-[42rem] lg:px-16 lg:py-20">
+          <div className="max-w-2xl">
+            <span className="inline-flex rounded-full border border-cyan-200/40 bg-slate-950/45 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-cyan-200 backdrop-blur-sm">{t('home.badge')}</span>
+            <h1 className="mt-5 max-w-xl text-4xl font-black tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-7xl">{t('home.title')}<span className="text-cyan-400">.</span></h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-slate-100 drop-shadow sm:text-lg">{t('home.subtitle')}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/detonados" className="inline-flex min-h-11 items-center gap-2 rounded-gh-md bg-gh-primary px-5 py-3 font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-gh-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"><GiFire size={18} /> {t('home.ctaWalkthroughs')}</Link>
+              <Link to="/quiz" className="inline-flex min-h-11 items-center gap-2 rounded-gh-md border border-gh-border bg-gh-surface-raised px-5 py-3 font-bold text-gh-text transition-colors hover:border-gh-primary/60"><GiLightBulb size={18} /> {t('home.ctaQuiz')}</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="home-explore-heading">
-        <div className="mb-5 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">Games-Hub</p>
-            <h2 id="home-explore-heading" className="mt-1 text-2xl font-black tracking-tight text-gh-text sm:text-3xl">{t('home.explore')}</h2>
-          </div>
-          <span className="hidden text-sm text-gh-text-muted sm:block">{modules.length} áreas</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {modules.map((m, index) => (
-            <Link key={m.title} to={m.to} className={`group rounded-gh-lg border border-gh-border bg-gh-surface p-5 shadow-gh-card transition-all duration-200 hover:-translate-y-1 hover:border-gh-primary/60 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${index === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
-              <div className="mb-4 flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-gh-md bg-gh-primary-muted text-gh-primary transition-colors group-hover:bg-gh-primary group-hover:text-white">{m.icon}</span>
-                <span aria-hidden="true" className="text-lg text-gh-text-muted transition-transform group-hover:translate-x-1 group-hover:text-gh-primary">→</span>
-              </div>
-              <h3 className="font-bold text-gh-text">{m.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-gh-text-muted">{m.desc}</p>
-            </Link>
-          ))}
-        </div>
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Números da plataforma">
+        {[['+100', 'guias completos'], ['7', 'áreas para explorar'], ['1v1', 'batalhas ao vivo'], ['24/7', 'conteúdo disponível']].map(([value, label]) => <div key={label} className="rounded-gh-lg border border-gh-border bg-gh-surface p-5"><p className="text-2xl font-black text-gh-primary sm:text-3xl">{value}</p><p className="mt-1 text-xs text-gh-text-muted sm:text-sm">{label}</p></div>)}
       </section>
+
+      <section aria-labelledby="home-explore-heading">
+        <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-gh-primary">Games-Hub</p><h2 id="home-explore-heading" className="mt-1 text-2xl font-black tracking-tight text-gh-text sm:text-3xl">{t('home.explore')}</h2></div><span className="hidden text-sm text-gh-text-muted sm:block">{modules.length} áreas</span></div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{modules.map((m, index) => <Link key={m.title} to={m.to} className={`group rounded-gh-lg border border-gh-border bg-gh-surface p-5 shadow-gh-card transition-all duration-200 hover:-translate-y-1 hover:border-gh-primary/60 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${index === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}`}><div className="mb-4 flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-gh-md bg-gh-primary-muted text-gh-primary transition-colors group-hover:bg-gh-primary group-hover:text-white">{m.icon}</span><FaArrowRight aria-hidden="true" className="text-gh-text-muted transition-transform group-hover:translate-x-1 group-hover:text-gh-primary" /></div><h3 className="font-bold text-gh-text">{m.title}</h3><p className="mt-2 text-sm leading-6 text-gh-text-muted">{m.desc}</p></Link>)}</div>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-gh-lg border border-gh-border bg-gh-surface p-7"><div className="flex items-center gap-3"><FaBookOpen className="text-cyan-400" /><h2 className="text-xl font-black text-gh-text">Guias que acompanham sua jornada</h2></div><p className="mt-3 leading-7 text-gh-text-muted">Encontre detonados organizados, checklists interativos e materiais para aproveitar cada fase dos seus jogos favoritos.</p><Link to="/detonados" className="mt-5 inline-flex items-center gap-2 font-bold text-gh-primary hover:text-cyan-400">Explorar detonados <FaArrowRight size={13} /></Link></div>
+        <div className="rounded-gh-lg border border-gh-border bg-gh-surface p-7"><div className="flex items-center gap-3"><FaComments className="text-cyan-400" /><h2 className="text-xl font-black text-gh-text">Uma comunidade para compartilhar</h2></div><p className="mt-3 leading-7 text-gh-text-muted">Participe de discussões, descubra recomendações e compartilhe suas melhores experiências com outros jogadores.</p><Link to="/forum" className="mt-5 inline-flex items-center gap-2 font-bold text-gh-primary hover:text-cyan-400">Visitar o fórum <FaArrowRight size={13} /></Link></div>
+      </section>
+
+      <section className="rounded-gh-lg border border-gh-primary/30 bg-gh-primary-muted px-6 py-10 text-center sm:px-10"><FaUsers className="mx-auto text-3xl text-gh-primary" /><h2 className="mt-3 text-2xl font-black text-gh-text">Pronto para subir de nível?</h2><p className="mx-auto mt-2 max-w-xl text-gh-text-muted">Crie seu perfil, acompanhe seu XP e faça parte da próxima geração de comunidades gamer.</p><Link to="/register" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-gh-md bg-gh-primary px-5 py-3 font-bold text-white hover:bg-gh-primary-hover">Criar minha conta <FaArrowRight size={13} /></Link></section>
     </div>
   );
 };
@@ -148,10 +138,13 @@ function App() {
         </ErrorBoundary>
       </main>
 
-      <footer className="mt-20 border-t border-gh-border py-8">
-        <div className="container mx-auto px-4 text-center text-sm text-gh-text-muted">
-          <p>{t('common.rights')}</p>
+      <footer className="mt-20 border-t border-gh-border bg-gh-bg-deep">
+        <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2"><div className="flex items-center gap-2 text-lg font-black text-gh-text"><GiGamepad className="text-gh-primary" /> Games-Hub</div><p className="mt-3 max-w-sm text-sm leading-6 text-gh-text-muted">Sua central para descobrir jogos, encontrar guias, testar conhecimentos e jogar com a comunidade.</p></div>
+          <div><h2 className="font-bold text-gh-text">Explorar</h2><div className="mt-3 space-y-2 text-sm text-gh-text-muted"><Link className="block hover:text-gh-primary" to="/games">Jogos</Link><Link className="block hover:text-gh-primary" to="/news">Notícias</Link><Link className="block hover:text-gh-primary" to="/detonados">Detonados</Link></div></div>
+          <div><h2 className="font-bold text-gh-text">Comunidade</h2><div className="mt-3 space-y-2 text-sm text-gh-text-muted"><Link className="block hover:text-gh-primary" to="/forum">Fórum</Link><Link className="block hover:text-gh-primary" to="/ranking">Ranking</Link><Link className="block hover:text-gh-primary" to="/battles">Batalhas</Link></div></div>
         </div>
+        <div className="border-t border-gh-border"><div className="container mx-auto flex flex-col gap-2 px-4 py-5 text-xs text-gh-text-muted sm:flex-row sm:items-center sm:justify-between"><p>{t('common.rights')}</p><p>Feito para quem vive games.</p></div></div>
       </footer>
 
       {/* PWA: banner offline + prompt de instalação */}

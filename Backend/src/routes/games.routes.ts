@@ -30,6 +30,7 @@ const createReviewSchema = z.object({
 
 // leitura pública
 gamesRouter.get('/', controller.list);
+gamesRouter.get('/external', controller.listExternal);
 gamesRouter.get('/platforms', controller.platforms);
 gamesRouter.get('/:slug', controller.getBySlug);
 
