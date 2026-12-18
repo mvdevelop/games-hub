@@ -20,8 +20,17 @@ export async function list(req: Request, res: Response): Promise<void> {
 
 export async function listExternal(req: Request, res: Response): Promise<void> {
   const { search, limit } = req.query as Record<string, string | undefined>;
-  const items = await igdbService.listIgdbGames({ search, limit: limit ? Number(limit) : undefined });
-  res.json({ items, total: items.length, page: 1, pages: 1, source: 'igdb' });
+  try {
+    const items = await igdbService.listIgdbGames({ search, limit: limit ? Number(limit) : undefined });
+    res.json({ items, total: items.length, page: 1, pages: 1, source: 'igdb' });
+  } catch (error) {
+    // A IGDB é opcional: indisponibilidade não deve derrubar o processo do backend.
+    console.warn('[igdb] catálogo externo indisponível:', error instanceof Error ? error.message : error);
+    res.status(503).json({
+      error: 'EXTERNAL_CATALOG_UNAVAILABLE',
+      message: 'O catálogo externo está temporariamente indisponível.',
+    });
+  }
 }
 
 export async function getBySlug(req: Request, res: Response): Promise<void> {

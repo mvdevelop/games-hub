@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import { GiDuel, GiFire, GiRobotGolem, GiCometSpark } from 'react-icons/gi';
 import { battlesApi } from '../../services/battles';
 import { useAuth } from '../../contexts/AuthContext';
+import { Button, Card, PageHeader } from '../../components/ui';
 
 export default function BattleLobby() {
   const { t } = useTranslation();
@@ -80,14 +81,7 @@ export default function BattleLobby() {
 
   return (
     <div className="fade-in">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
-          <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            {t('battles.title')}
-          </span>
-        </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">{t('battles.subtitle')}</p>
-      </header>
+      <PageHeader eyebrow="Games-Hub / Arena" title={t('battles.title')} description={t('battles.subtitle')} />
 
       {!user && (
         <div className="mb-6 rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-4 text-sm text-cyan-200">
@@ -101,24 +95,19 @@ export default function BattleLobby() {
 
       <div className="grid gap-6 md:grid-cols-3">
         {/* Criar sala */}
-        <section className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-6">
+        <Card className="p-6">
           <div className="mb-3 flex items-center gap-2">
             <GiDuel size={24} className="text-blue-400" />
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">{t('battles.createRoom')}</h2>
           </div>
           <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">{t('battles.createRoomDesc')}</p>
-          <button
-            type="button"
-            onClick={() => void create()}
-            disabled={busy}
-            className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 font-semibold text-zinc-900 dark:text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-          >
+          <Button type="button" onClick={() => void create()} disabled={busy} className="w-full">
             {busy ? '...' : t('battles.createNow')}
-          </button>
-        </section>
+          </Button>
+        </Card>
 
         {/* Entrar por código */}
-        <section className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-6">
+        <Card className="p-6">
           <div className="mb-3 flex items-center gap-2">
             <GiFire size={24} className="text-cyan-400" />
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">{t('battles.joinRoom')}</h2>
@@ -153,10 +142,10 @@ export default function BattleLobby() {
             <GiRobotGolem size={16} />
             {t('battles.vsCpu')}
           </button>
-        </section>
+        </Card>
 
         {/* Recentes */}
-        <section className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 p-6">
+        <Card className="p-6">
           <div className="mb-3 flex items-center gap-2">
             <GiCometSpark size={24} className="text-yellow-400" />
             <h2 className="text-lg font-bold text-zinc-900 dark:text-white">{t('battles.recent')}</h2>
@@ -179,7 +168,7 @@ export default function BattleLobby() {
               ))}
             </ul>
           )}
-        </section>
+        </Card>
       </div>
     </div>
   );

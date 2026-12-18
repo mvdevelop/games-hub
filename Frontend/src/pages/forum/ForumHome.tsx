@@ -7,14 +7,12 @@ import { FaPlus, FaThumbtack, FaLock } from 'react-icons/fa6';
 import { forumApi } from '../../services/forum';
 import { useAuth } from '../../contexts/AuthContext';
 import type { ForumCategory, ThreadItem } from '../../types';
+import { Card, EmptyState, PageHeader, Skeleton } from '../../components/ui';
 
 function ThreadCard({ thread }: { thread: ThreadItem }) {
   const { t } = useTranslation();
   return (
-    <Link
-      to={`/forum/thread/${thread.slug}`}
-      className="group flex items-start justify-between gap-4 rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/50"
-    >
+    <Link to={`/forum/thread/${thread.slug}`} className="group flex items-start justify-between gap-4 rounded-gh-lg border border-gh-border bg-gh-surface p-4 shadow-gh-card transition-all duration-200 hover:-translate-y-0.5 hover:border-gh-primary/60">
       <div className="min-w-0">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           {thread.pinned && (
@@ -91,29 +89,27 @@ export default function ForumHome() {
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    if (slug) {
-      forumApi
-        .category(slug)
-        .then((res) => {
+    const loadThreads = async (): Promise<void> => {
+      try {
+        if (slug) {
+          const res = await forumApi.category(slug);
           if (!alive) return;
           setActive(res.data.category);
           setThreads(res.data.threads);
-        })
-        .catch(() => setThreads([]));
-    } else {
-      // sem categoria: junta os tópicos de todas as categorias
-      forumApi
-        .categories()
-        .then(async (res) => {
-          const all = await Promise.all(
-            res.data.categories.map((c) => forumApi.category(c.slug)),
-          );
+        } else {
+          // sem categoria: junta os tópicos de todas as categorias
+          const res = await forumApi.categories();
+          const all = await Promise.all(res.data.categories.map((c) => forumApi.category(c.slug)));
           if (!alive) return;
           setThreads(all.flatMap((r) => r.data.threads));
-        })
-        .catch(() => setThreads([]));
-    }
-    setLoading(false);
+        }
+      } catch {
+        if (alive) setThreads([]);
+      } finally {
+        if (alive) setLoading(false);
+      }
+    };
+    void loadThreads();
     return () => {
       alive = false;
     };
@@ -146,17 +142,7 @@ export default function ForumHome() {
 
   return (
     <div className="fade-in">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
-          <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            {t('forum.title')}
-          </span>
-        </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          {t('forum.subtitle')}
-          {!apiOnline && <span className="ml-1 text-xs text-zinc-500">{t('forum.demo')}</span>}
-        </p>
-      </header>
+      <PageHeader eyebrow="Games-Hub / Community" title={t('forum.title')} description={<>{t('forum.subtitle')}{!apiOnline && <span className="ml-2 text-xs text-gh-primary">{t('forum.demo')}</span>}</>} />
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         {/* Categorias + tópicos */}
@@ -199,17 +185,11 @@ export default function ForumHome() {
           )}
 
           {loading ? (
-            <div className="flex items-center justify-center py-24">
-              <div
-                className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-400 dark:border-zinc-700 border-t-blue-500"
-                role="status"
-                aria-label={t('forum.loading')}
-              />
+            <div className="space-y-3" role="status" aria-label={t('forum.loading')}>
+              {[1, 2, 3].map((id) => <Card key={id} className="space-y-3 p-4"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-3 w-1/3" /></Card>)}
             </div>
           ) : threads.length === 0 ? (
-            <p className="py-16 text-center text-zinc-600 dark:text-zinc-400">
-              {active ? t('forum.emptyThreads') : t('forum.threadEmpty')}
-            </p>
+            <EmptyState title={active ? t('forum.emptyThreads') : t('forum.threadEmpty')} description={t('forum.subtitle')} />
           ) : (
             <div className="space-y-3">
               {threads.map((th) => (
@@ -221,7 +201,7 @@ export default function ForumHome() {
 
         {/* Novo tópico */}
         <aside>
-          <div className="rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 p-5">
+          <Card className="p-5">
             <div className="mb-3 flex items-center gap-2">
               <FaPlus size={18} className="text-blue-400" />
               <h2 className="font-bold text-zinc-900 dark:text-white">{t('forum.newThread')}</h2>
@@ -268,7 +248,7 @@ export default function ForumHome() {
                 {t('forum.newThreadAuth')}
               </p>
             )}
-          </div>
+          </Card>
         </aside>
       </div>
     </div>

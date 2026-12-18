@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
-import { FaArrowRight, FaBookOpen, FaComments, FaUsers } from 'react-icons/fa6';
+import { FaArrowRight, FaBookOpen, FaComments, FaUsers, FaStar } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 import { GiFire, GiLightBulb, GiDuel, GiTrophy, GiNewspaper, GiGamepad } from 'react-icons/gi';
 import Navbar from './components/Navbar';
@@ -21,6 +22,9 @@ import GameDetail from './pages/games/GameDetail';
 import ForumHome from './pages/forum/ForumHome';
 import ForumThread from './pages/forum/ForumThread';
 import PwaControls from './components/PwaControls';
+import { gamesApi } from './services/games';
+import type { GameItem } from './types';
+import { Card, Skeleton } from './components/ui';
 
 /**
  * Home: hero + módulos do site. News/Games/Forum entram agora como
@@ -28,6 +32,20 @@ import PwaControls from './components/PwaControls';
  */
 const Home = () => {
   const { t } = useTranslation();
+  const [featuredGames, setFeaturedGames] = useState<GameItem[]>([]);
+  const [gamesLoading, setGamesLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    gamesApi.external({ limit: 6 }).then((response) => {
+      if (alive) setFeaturedGames(response.data.items);
+    }).catch(() => {
+      if (alive) setFeaturedGames([]);
+    }).finally(() => {
+      if (alive) setGamesLoading(false);
+    });
+    return () => { alive = false; };
+  }, []);
   const modules = [
     { icon: <GiNewspaper size={22} />, title: t('home.modules.news.title'), desc: t('home.modules.news.desc'), to: '/news' },
     { icon: <GiGamepad size={22} />, title: t('home.modules.games.title'), desc: t('home.modules.games.desc'), to: '/games' },
@@ -61,6 +79,11 @@ const Home = () => {
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Números da plataforma">
         {[['+100', 'guias completos'], ['7', 'áreas para explorar'], ['1v1', 'batalhas ao vivo'], ['24/7', 'conteúdo disponível']].map(([value, label]) => <div key={label} className="rounded-gh-lg border border-gh-border bg-gh-surface p-5"><p className="text-2xl font-black text-gh-primary sm:text-3xl">{value}</p><p className="mt-1 text-xs text-gh-text-muted sm:text-sm">{label}</p></div>)}
+      </section>
+
+      <section aria-labelledby="home-games-heading">
+        <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">Catálogo IGDB</p><h2 id="home-games-heading" className="mt-1 text-2xl font-black tracking-tight text-gh-text sm:text-3xl">Jogos em destaque</h2></div><Link to="/games" className="inline-flex items-center gap-2 text-sm font-bold text-gh-primary hover:text-cyan-400">Ver catálogo <FaArrowRight size={13} /></Link></div>
+        {gamesLoading ? <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((id) => <Card key={id} className="overflow-hidden p-0"><Skeleton className="aspect-[16/9] rounded-none" /><div className="space-y-3 p-5"><Skeleton className="h-5 w-3/4" /><Skeleton className="h-4 w-full" /><Skeleton className="h-3 w-1/2" /></div></Card>)}</div> : featuredGames.length > 0 ? <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{featuredGames.slice(0, 6).map((game) => <Link key={game.id} to={`/games/${game.slug}`} className="group overflow-hidden rounded-gh-lg border border-gh-border bg-gh-surface shadow-gh-card transition-all hover:-translate-y-1 hover:border-gh-primary/60"><div className="relative aspect-[16/9] overflow-hidden bg-gh-surface-raised">{game.coverUrl ? <img src={game.coverUrl} alt={game.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center"><GiGamepad size={48} className="text-gh-primary/50" /></div>}<div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 to-transparent" /><span className="absolute bottom-3 left-4 text-xs font-semibold text-cyan-300">{game.genres.slice(0, 2).join(' · ') || 'Games'}</span></div><div className="p-4"><h3 className="font-bold text-gh-text group-hover:text-gh-primary">{game.title}</h3><p className="mt-2 line-clamp-2 text-sm text-gh-text-muted">{game.description}</p><span className="mt-3 inline-flex items-center gap-1 text-xs text-gh-text-muted"><FaStar className="text-yellow-400" /> Catálogo IGDB</span></div></Link>)}</div> : <Card className="p-8 text-center"><p className="text-gh-text-muted">O catálogo externo está temporariamente indisponível.</p><Link to="/games" className="mt-3 inline-block font-semibold text-gh-primary">Explorar jogos</Link></Card>}
       </section>
 
       <section aria-labelledby="home-explore-heading">
